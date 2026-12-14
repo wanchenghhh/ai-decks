@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人工智能发展史 · 什么是人工智能</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body>
+  <div class="deck-shell">
+    <!-- Top Editorial Header -->
+    <header class="deck-header">
+      <div class="header-left">
+        <span class="chapter-pill" id="chapterPill">00 · COVER</span>
+        <span class="header-title" id="headerTitle">人工智能发展史</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="notesBtn" title="快捷键 N">提词 (N)</button>
+        <button class="icon-btn" id="tocBtn" title="快捷键 M">目录 (M)</button>
+        <button class="icon-btn" id="fullscreenBtn" title="快捷键 F">全屏 (F)</button>
+      </div>
+    </header>
+
+    <!-- Main Presentation Stage -->
+    <main class="deck-stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active" data-chapter="00 · COVER" data-title="什么是人工智能" data-notes="开场：这是 AI 产品经理课程第一章——什么是人工智能。今天 20 分钟，只讲三件事：定义、我们在什么时代、四个里程碑。">
+        <div class="cover-grid">
+          <div>
+            <h1 class="slide-h1 cover-h1">什么是<span style="color:#16C47F;">人工智能</span>？</h1>
+            <p class="cover-sub-gray">先把「人工智能」四个字拆开——拆完你就懂了</p>
+            <button class="cta-btn" id="startDeckBtn">开始讲解 <span>→</span></button>
+          </div>
+          <div class="visual-frame">
+            <img src="assets/hero-ai-split.jpg" alt="人工与智能拆解隐喻" />
+            <div class="visual-caption">FIG 00 — DATA BLOCKS × NEURAL CORE</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: DEFINITION STATEMENT -->
+      <section class="slide" data-chapter="01 · 定义" data-title="一句最朴素的定义" data-notes="先亮出定义，告诉同学：这一句话就是整门课的地基——人工和智能，两个词分开看。接下来整章都在拆这句话。">
+        <div class="statement-wrap">
+          <h2 class="statement-h1">让机器<span class="highlight-bright">从数据中</span>自主<span class="highlight-bright">学习规律</span>，<br />从而模仿人类</h2>
+          <p class="statement-sub"><strong>人工｜智能</strong>，两个词分开看。</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 1.1 DEFINITION -->
+      <section class="slide" data-chapter="1.1 · 定义" data-title="人工 = 数据，智能 = 学习" data-notes="点击两张卡片分别展开。核心：人工智能是很泛的概念，拆开看才直击本质。">
+        <div class="eyebrow">1.1 · 一句最朴素的定义</div>
+        <h2 class="slide-h2">让机器<span class="highlight-green">从数据中</span>自主<span class="highlight-green">学习规律</span>，从而模仿人类</h2>
+        <div class="formula-banner">
+          <span>人工</span>
+          <span class="formula-op">=</span>
+          <span>数据</span>
+          <span class="formula-op" style="color:var(--ink-tertiary);">·</span>
+          <span>智能</span>
+          <span class="formula-op">=</span>
+          <span>学习</span>
+        </div>
+        <div class="grid-2">
+          <div class="card card-interactive selected" data-def-card="data">
+            <div class="eyebrow">前两个字 · 人工</div>
+            <h3 style="font-size:20px;margin-bottom:6px;">人工 = 数据</h3>
+            <p style="font-size:13px;color:var(--ink-secondary);">点击展开：数据从哪来 →</p>
+          </div>
+          <div class="card card-interactive" data-def-card="learn">
+            <div class="eyebrow">后两个字 · 智能</div>
+            <h3 style="font-size:20px;margin-bottom:6px;">智能 = 学习</h3>
+            <p style="font-size:13px;color:var(--ink-secondary);">点击展开：规则为什么写不完 →</p>
+          </div>
+        </div>
+        <div class="card" id="defDetail" style="margin-top:16px;background:var(--accent-soft);border-color:rgba(5,150,105,0.22);text-align:center;">
+          <span style="font-size:clamp(20px,2vw,28px);font-weight:800;color:var(--ink-primary);">有多少人工，就有多少智能。</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 1.1.1 DATA -->
+      <section class="slide" data-chapter="1.1 · 人工 = 数据" data-title="机器不认「世界」，只认数据" data-notes="切换 Tab 对比两种数据。落到结论：需要人工翻译官——AI 训练师、标注员。举例：自动驾驶点云拉框。">
+        <div class="eyebrow">1.1.1 · 人工 = 数据</div>
+        <h2 class="slide-h2">真实世界的大部分数据，机器其实「读不懂」</h2>
+        <p class="slide-lead" style="margin-bottom:16px;">数据分两类，点击切换看机器眼里的差别：</p>
+        <div>
+          <div class="pill-tabs">
+            <button class="pill-tab active" data-data-tab="structured">结构化数据（表格 / 订单）</button>
+            <button class="pill-tab" data-data-tab="unstructured">非结构化数据（图片 / 语音 / PDF）</button>
+          </div>
+        </div>
+        <div id="dataComparePanel">
+          <div class="grid-2" style="gap:16px;">
+            <div class="card" style="background:var(--accent-soft);border-color:rgba(5,150,105,0.25);">
+              <div class="eyebrow">机器视角 · 直接可读</div>
+              <h3 style="font-size:20px;margin-bottom:8px;">有规律，机器能识别</h3>
+              <p style="font-size:14px;color:var(--ink-secondary);line-height:1.6;">订单表、库存数、传感器读数。有行有列、字段明确，每个数字代表什么，机器一眼就懂。</p>
+            </div>
+            <div class="card" style="font-family:var(--font-mono);font-size:12px;line-height:1.8;">
+              <div>| order_id | item | amount | status |</div>
+              <div style="color:var(--ink-tertiary);">| #10492 | GPU-A | ¥24,000 | paid |</div>
+              <div style="color:var(--ink-tertiary);">| #10493 | SSD-2 | ¥1,280 | ship |</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+          <div>
+            <strong style="font-size:15px;">所以需要「人工翻译官」：</strong>
+            <span style="font-size:14px;color:var(--ink-secondary);">AI 训练师 / 数据标注员——把非结构化数据翻译成结构化的。比如自动驾驶点云，前期训练要人工拉框标出每一辆车。</span>
+          </div>
+          <span class="chapter-pill">有多少人工，就有多少智能</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: DATA LABELING & IMAGENET -->
+      <section class="slide" data-chapter="1.1 · 人工 = 数据" data-title="每一个「AI 很懂我」，背后都是人标出来的" data-notes="重点讲李飞飞 ImageNet：模型再聪明，没有足够多标好的数据给它练也白搭。三个数字：1400 万张图、2 万类、熟练工一分钟 50 张。">
+        <div class="eyebrow">1.1 · 隐形的基石</div>
+        <h2 class="slide-h2">每一个「AI 很懂我」，背后都是人一张一张标出来的</h2>
+        <div class="grid-2-wide" style="margin-top:12px;">
+          <div class="visual-frame">
+            <img src="assets/data-labeling.jpg" alt="自动驾驶点云人工标注" />
+            <div class="visual-caption">FIG 01 — 几分钟的点云视频，标注员往往要框好几个小时</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card">
+              <div class="eyebrow">2006 — 2009 · 里程碑</div>
+              <h3 style="font-size:20px;margin-bottom:8px;">李飞飞与 ImageNet</h3>
+              <p style="font-size:14px;color:var(--ink-secondary);line-height:1.6;">
+                模型再聪明，没有足够多的数据也白搭。团队借助亚马逊众包平台，让全球标注工人一张张看过、标过，最终奠定了深度学习爆发的底座。
+              </p>
+            </div>
+            <div class="grid-3" style="gap:10px;">
+              <div class="card" style="padding:14px;">
+                <div class="stat-num">1400万+</div>
+                <div class="stat-label">人工标注图片</div>
+              </div>
+              <div class="card" style="padding:14px;">
+                <div class="stat-num">2万+</div>
+                <div class="stat-label">精细分类标签</div>
+              </div>
+              <div class="card" style="padding:14px;">
+                <div class="stat-num">50张/分</div>
+                <div class="stat-label">熟练工标注极限</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 1.1.2 LEARNING - RULES FAILED -->
+      <section class="slide" data-chapter="1.1 · 智能 = 学习" data-title="规则派：规则永远写不完" data-notes="互动：让同学依次点四只猫，感受规则怎么一条条崩掉。落到「组合爆炸」，再引出 Hinton。">
+        <div class="eyebrow">1.1.2 · 智能 = 学习</div>
+        <h2 class="slide-h2">最早的思路：把世界写成规则——结果写不完</h2>
+        <div class="grid-2-wide" style="margin-top:10px;">
+          <div class="visual-frame">
+            <img src="assets/four-cats-edge-cases.jpg" alt="四只打破规则的猫" />
+            <div class="visual-caption">FIG 01 — 无毛猫 · 三脚猫 · 玩具猫 · 沙发上的一坨毛</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card">
+              <div style="font-size:13px;font-weight:700;margin-bottom:8px;">规则派给「猫」定的标准：</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--ink-secondary);">
+                <span style="background:var(--bg-muted);padding:4px 10px;border-radius:6px;">✓ 有毛</span>
+                <span style="background:var(--bg-muted);padding:4px 10px;border-radius:6px;">✓ 四条腿</span>
+                <span style="background:var(--bg-muted);padding:4px 10px;border-radius:6px;">✓ 有尾巴</span>
+                <span style="background:var(--bg-muted);padding:4px 10px;border-radius:6px;">✓ 会喵喵叫</span>
+              </div>
+            </div>
+            <div class="card">
+              <div style="font-size:13px;font-weight:700;margin-bottom:10px;">点击反例，看规则怎么崩：</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <button class="tag-btn broken" data-cat-case="sphynx">无毛猫</button>
+                <button class="tag-btn" data-cat-case="threeleg">三脚猫</button>
+                <button class="tag-btn" data-cat-case="toy">玩具猫</button>
+                <button class="tag-btn" data-cat-case="furball">一坨毛</button>
+              </div>
+              <p id="catFeedback" style="font-size:14px;line-height:1.55;color:var(--danger);">
+                <strong>无毛猫：</strong>打破「有毛」规则！难道无毛猫就不是猫了吗？
+              </p>
+            </div>
+            <div class="card" style="background:var(--amber-soft);border-color:rgba(217,119,6,0.25);">
+              <strong style="font-size:14px;color:var(--amber);">组合爆炸：</strong>
+              <span style="font-size:14px;color:var(--ink-secondary);">变量每增加一个，可能的情况就指数级增长。补丁越打越多，规则永远写不完。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: HINTON + IMAGENET/ALEXNET -->
+      <section class="slide" data-chapter="1.1 · Hinton 转折" data-title="世界是混沌的：Hinton 三十年冷板凳" data-notes="讲 Hinton 的观点和 ImageNet 挑战赛三年成绩：28.2% → 25.5% → 16.4%。人物：Hinton 和两个学生 Ilya、Alex。没有 Hinton 就没有后来的生成式 AI。">
+        <div class="eyebrow">1.1.2 · 从规则到学习的关键转折</div>
+        <h2 class="slide-h2">「世界是混沌的，没法用公式定义」—— Geoffrey Hinton</h2>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
+                <span style="font-weight:700;font-size:16px;">ImageNet 挑战赛 Top-5 错误率</span>
+                <span style="font-family:var(--font-mono);font-size:12px;color:var(--accent);font-weight:700;">2012 AlexNet 断层领先</span>
+              </div>
+              <svg viewBox="0 0 420 200" style="width:100%;height:auto;overflow:visible;">
+                <line x1="40" y1="30" x2="390" y2="30" stroke="#E5E4DD" stroke-dasharray="4 4" />
+                <line x1="40" y1="90" x2="390" y2="90" stroke="#E5E4DD" stroke-dasharray="4 4" />
+                <line x1="40" y1="150" x2="390" y2="150" stroke="#E5E4DD" />
+                <text x="10" y="34" font-size="11" fill="#8E8C84" font-family="JetBrains Mono">30%</text>
+                <text x="10" y="94" font-size="11" fill="#8E8C84" font-family="JetBrains Mono">20%</text>
+                <text x="10" y="154" font-size="11" fill="#8E8C84" font-family="JetBrains Mono">10%</text>
+                <polyline fill="none" stroke="#141413" stroke-width="3" points="80,41 215,60 350,106" />
+                <circle cx="80" cy="41" r="6" fill="#141413" />
+                <text x="80" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">28.2%</text>
+                <text x="80" y="175" text-anchor="middle" font-size="12" fill="#5C5B57">2010</text>
+                <circle cx="215" cy="60" r="6" fill="#141413" />
+                <text x="215" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#141413">25.5%</text>
+                <text x="215" y="175" text-anchor="middle" font-size="12" fill="#5C5B57">2011</text>
+                <circle cx="350" cy="106" r="9" fill="#10B981" stroke="#FFFFFF" stroke-width="3" />
+                <text x="350" y="130" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">16.4% AlexNet</text>
+                <text x="350" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">2012</text>
+              </svg>
+            </div>
+            <div style="padding-top:12px;border-top:1px solid var(--border-hairline);font-size:13px;color:var(--ink-secondary);line-height:1.6;">
+              <strong>故事线：</strong>2006 年李飞飞建 ImageNet（1400 万张图，全靠人标）→ 2010 年开赛 → 2012 年 Hinton 带学生 <strong>Ilya</strong>（后来 OpenAI 首席科学家）和 <strong>Alex</strong> 用深度学习一战成名。
+            </div>
+          </div>
+          <div class="visual-frame">
+            <img src="assets/neural-layers.jpg" alt="深度学习逐层抽象示意图" />
+            <div class="visual-caption">FIG 02 — 浅层看边缘 → 中层看部件 → 深层看整体</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: FORMULA AI ≈ 数据 × 学习 × 算力 -->
+      <section class="slide" data-chapter="1.1 · 拆开看" data-title="AI ≈ 数据 × 学习 × 算力" data-notes="点击下方三张卡片，分别展开数据、学习、算力的含义。收束定义部分：数据决定见识，学习决定形态，算力决定速度。">
+        <div class="eyebrow">1.1 · 一句最朴素的定义</div>
+        <h2 class="slide-h2">让机器<span class="highlight-green">从数据中</span>自主<span class="highlight-green">学习规律</span>，从而模仿人类</h2>
+        <div class="formula-banner">
+          <span>AI</span>
+          <span class="formula-op">≈</span>
+          <span>数据</span>
+          <span class="formula-op">×</span>
+          <span>学习</span>
+          <span class="formula-op">×</span>
+          <span>算力</span>
+        </div>
+        <div class="grid-3">
+          <div class="card card-interactive selected" data-formula-card="data">
+            <div class="eyebrow">前半句 · 人工</div>
+            <h3 style="font-size:20px;margin-bottom:6px;">数据决定「见识」</h3>
+            <p style="font-size:13px;color:var(--ink-secondary);">点击查看展开说明 →</p>
+          </div>
+          <div class="card card-interactive" data-formula-card="learn">
+            <div class="eyebrow">后半句 · 智能</div>
+            <h3 style="font-size:20px;margin-bottom:6px;">学习决定「形态」</h3>
+            <p style="font-size:13px;color:var(--ink-secondary);">点击查看展开说明 →</p>
+          </div>
+          <div class="card card-interactive" data-formula-card="compute">
+            <div class="eyebrow">底层引擎</div>
+            <h3 style="font-size:20px;margin-bottom:6px;">算力决定「速度」</h3>
+            <p style="font-size:13px;color:var(--ink-secondary);">点击查看展开说明 →</p>
+          </div>
+        </div>
+        <div class="card" id="formulaDetail" style="margin-top:16px;background:var(--accent-soft);border-color:rgba(5,150,105,0.22);font-size:15px;line-height:1.6;">
+          <strong>人工 = 数据（见识）：</strong>模型学到的每一条规律，源头都是人准备和标注的数据。数据决定 AI 的天花板。
+        </div>
+      </section>
+
+      <!-- SLIDE 9: 1.2 ANI/AGI/ASI -->
+      <section class="slide" data-chapter="1.2 · 我们在什么时代" data-title="ANI / AGI / ASI 三档坐标" data-notes="点击三段坐标。AGI 重点讲：红杉博客里大佬各说各话，无法定义，说明时代远没到来。">
+        <div class="eyebrow">1.2 · 现在处在的时代</div>
+        <h2 class="slide-h2">我们还在 ANI，但已经是「高段位」专才</h2>
+        <p class="slide-lead">点击任意一档查看解释：</p>
+        <div class="coord-bar">
+          <div class="coord-seg active" data-tier="ani">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--accent);font-weight:700;">TIER 01</div>
+            <h3 style="font-size:22px;margin:4px 0;">ANI · 弱人工智能</h3>
+            <p style="font-size:13px;color:var(--ink-secondary);">只会干一件事的专才</p>
+            <span class="you-are-here">● 我们在这里</span>
+          </div>
+          <div class="coord-seg" data-tier="agi">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-tertiary);font-weight:700;">TIER 02</div>
+            <h3 style="font-size:22px;margin:4px 0;">AGI · 强人工智能</h3>
+            <p style="font-size:13px;color:var(--ink-secondary);">像人一样什么都能学</p>
+          </div>
+          <div class="coord-seg" data-tier="asi">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-tertiary);font-weight:700;">TIER 03</div>
+            <h3 style="font-size:22px;margin:4px 0;">ASI · 超人工智能</h3>
+            <p style="font-size:13px;color:var(--ink-secondary);">全面超越人类（设想）</p>
+          </div>
+        </div>
+        <div class="card" id="coordDetail" style="font-size:15px;line-height:1.65;">
+          <strong>ANI（弱人工智能）· 当前位置：</strong>只会干特定任务的专才——会下棋的不会聊天，会聊天的不会开车。今天所有 AI 产品都在这一档，只是天花板越顶越高。
+        </div>
+        <div style="margin-top:14px;font-size:14px;color:var(--ink-secondary);padding:0 4px;">
+          💡 <strong>为什么「专才」长得像「通才」？</strong>写代码、做表格、写文案都能翻译成「一段文字进，一段文字出」——入口通用了，专才就长得像通才。
+        </div>
+      </section>
+
+      <!-- SLIDE 8: 1.3 FOUR MILESTONES TIMELINE -->
+      <section class="slide" data-chapter="1.3 · 四个里程碑" data-title="发展史总览：四个阶段" data-notes="总览页。点击每个阶段看一句话解释。强调：接下来的概念再多，都逃不出这四个阶段。">
+        <div class="eyebrow">1.3 · 人工智能的四个里程碑时刻</div>
+        <h2 class="slide-h2">概念再多，都逃不出这四个阶段</h2>
+        <div class="milestone-bar">
+          <div class="milestone-seg" data-ms="turing">
+            <div class="ms-year">1950</div>
+            <div class="ms-icon">⚙</div>
+            <h3>提出想法 · 图灵</h3>
+            <p>机器能思考吗？</p>
+          </div>
+          <div class="milestone-seg" data-ms="deepblue">
+            <div class="ms-year">1997</div>
+            <div class="ms-icon">♞</div>
+            <h3>暴力美学 · 深蓝</h3>
+            <p>穷举战胜世界冠军</p>
+          </div>
+          <div class="milestone-seg" data-ms="alphago">
+            <div class="ms-year">2016</div>
+            <div class="ms-icon">◉</div>
+            <h3>顿悟时刻 · AlphaGo</h3>
+            <p>自学成才，涌现</p>
+          </div>
+          <div class="milestone-seg" data-ms="chatgpt">
+            <div class="ms-year">2022</div>
+            <div class="ms-icon">✦</div>
+            <h3>通用爆发 · ChatGPT</h3>
+            <p>从专才到「像通才」</p>
+          </div>
+        </div>
+        <div class="card" id="msDetail" style="font-size:15px;line-height:1.65;">
+          <strong>点击任意阶段展开。</strong>四个里程碑串起来，就是 AI 从「代替人计算」到「自主学习」再到「通用生成」的整条进化线。
+        </div>
+      </section>
+
+      <!-- SLIDE 9: MILESTONE 1 TURING -->
+      <section class="slide" data-chapter="1.3 · ① 图灵" data-title="提出想法：机器与智能" data-notes="图灵：计算机科学之父。第一阶段 AI = 代替人类计算。对照右侧照片和流程图讲恩尼格玛故事：两个破绽——字母加密后不是它本身、情报结尾有固定字眼，炸弹机据此反推密钥。">
+        <div class="eyebrow">1.3.1 · ① 提出想法 — 图灵（1950）</div>
+        <h2 class="slide-h2">「无需争论机器是否思考」</h2>
+        <div class="grid-2-wide" style="margin-top:10px;">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="card">
+              <div class="eyebrow">第一阶段 · 代替人类计算</div>
+              <p style="font-size:14.5px;line-height:1.7;color:var(--ink-secondary);">
+                图灵在《机器与智能》里的观点：<strong style="color:var(--ink-primary);">只需要投喂数据、信息，机器进行分析重排，最终计算出结果。</strong>图灵测试、图灵机，都是这一阶段的产物。
+              </p>
+            </div>
+            <div class="card" style="background:var(--bg-muted);border:none;">
+              <div style="font-size:13px;font-weight:700;margin-bottom:6px;">二战故事 · 破解恩尼格玛机</div>
+              <p style="font-size:13.5px;color:var(--ink-secondary);line-height:1.65;">
+                德军密报无线明文发送、任何人可拦截，但内容被恩尼格玛机加密。图灵造出「炸弹机」专门破解，靠两个核心点：
+                <strong>① 一个字母加密后不会是它本身；② 德军情报结尾总带固定字眼。</strong>拿到一段明文-密文对，就能反推密钥。
+              </p>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="visual-frame">
+              <img src="assets/bombe.png" alt="图灵的炸弹机" style="max-height:210px;" />
+              <div class="visual-caption">FIG — 图灵的「炸弹机」（Bombe），专破恩尼格玛</div>
+            </div>
+            <div class="card cipher-card" style="padding:16px 20px;">
+              <div class="eyebrow">一张图看懂破解逻辑</div>
+              <svg viewBox="0 0 440 168" style="width:100%;height:auto;">
+                <!-- 第一行：加密 -->
+                <rect x="8" y="14" width="118" height="40" rx="8" fill="none" stroke="#10B981" stroke-width="1.5" />
+                <text x="67" y="31" text-anchor="middle" font-size="12" fill="#F6F5F0">德军：明文</text>
+                <text x="67" y="46" text-anchor="middle" font-size="11" fill="#8E8C84">+ 当日密钥</text>
+                <line x1="126" y1="34" x2="166" y2="34" stroke="#10B981" stroke-width="1.5" />
+                <polygon points="166,29 176,34 166,39" fill="#10B981" />
+                <rect x="176" y="14" width="104" height="40" rx="8" fill="#10B981" opacity="0.18" />
+                <text x="228" y="39" text-anchor="middle" font-size="12" fill="#10B981">恩尼格玛机</text>
+                <line x1="280" y1="34" x2="320" y2="34" stroke="#10B981" stroke-width="1.5" />
+                <polygon points="320,29 330,34 320,39" fill="#10B981" />
+                <rect x="330" y="14" width="102" height="40" rx="8" fill="none" stroke="rgba(246,245,240,.4)" stroke-width="1.5" />
+                <text x="381" y="31" text-anchor="middle" font-size="12" fill="#F6F5F0">密文广播</text>
+                <text x="381" y="46" text-anchor="middle" font-size="10.5" fill="#8E8C84">谁都能截获</text>
+                <!-- 第二行：破解 -->
+                <rect x="8" y="100" width="150" height="46" rx="8" fill="none" stroke="#10B981" stroke-width="1.5" />
+                <text x="83" y="118" text-anchor="middle" font-size="12" fill="#F6F5F0">图灵：截获密文</text>
+                <text x="83" y="134" text-anchor="middle" font-size="11" fill="#8E8C84">+ 已知固定结尾</text>
+                <line x1="158" y1="123" x2="198" y2="123" stroke="#10B981" stroke-width="1.5" />
+                <polygon points="198,118 208,123 198,128" fill="#10B981" />
+                <rect x="208" y="100" width="104" height="46" rx="8" fill="#10B981" opacity="0.18" />
+                <text x="260" y="118" text-anchor="middle" font-size="12" fill="#10B981">炸弹机</text>
+                <text x="260" y="134" text-anchor="middle" font-size="10.5" fill="#8E8C84">反推当日密钥</text>
+                <line x1="312" y1="123" x2="352" y2="123" stroke="#10B981" stroke-width="1.5" />
+                <polygon points="352,118 362,123 352,128" fill="#10B981" />
+                <rect x="362" y="100" width="70" height="46" rx="8" fill="#10B981" />
+                <text x="397" y="118" text-anchor="middle" font-size="12" fill="#0b0c10" font-weight="700">破解全天</text>
+                <text x="397" y="134" text-anchor="middle" font-size="11" fill="#0b0c10">所有密文</text>
+                <!-- 关键破绽标注 -->
+                <text x="8" y="82" font-size="11" fill="#8E8C84">破绽：① 字母加密后 ≠ 它本身　② 情报结尾总有固定字眼</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: MILESTONE 2 DEEP BLUE -->
+      <section class="slide" data-chapter="1.3 · ② 深蓝" data-title="暴力美学：穷举法" data-notes="1997 年深蓝打败卡斯帕罗夫。核心逻辑是穷举，不是学习。穷举的三个前提让同学记住，后面 AlphaGo 会打破它。">
+        <div class="eyebrow">1.3.2 · ② 暴力美学 — 深蓝（1997）</div>
+        <h2 class="slide-h2">不是学习，是暴力计算：穷举到赢</h2>
+        <div class="grid-2-wide" style="margin-top:10px;">
+          <div class="visual-frame">
+            <img src="assets/deep-blue.png" alt="1997 深蓝对阵卡斯帕罗夫" />
+            <div class="visual-caption">FIG — 1997 · DEEP BLUE vs KASPAROV · THE REMATCH</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card" style="padding:16px 20px;">
+              <div class="eyebrow">深蓝逻辑 · 穷举法</div>
+              <p style="font-size:14px;color:var(--ink-secondary);">IBM 先把所有棋谱投喂给深蓝，让它按棋谱规律与人类棋手对弈：把所有可能走法算到底。<strong>有穷举，就有穷尽。</strong></p>
+            </div>
+            <div class="card" style="padding:16px 20px;">
+              <div style="font-size:13px;font-weight:700;margin-bottom:8px;">穷举法生效的三个前提：</div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink-secondary);">
+                <span><span class="chapter-pill" style="margin-right:8px;">1</span>规则必须明确</span>
+                <span><span class="chapter-pill" style="margin-right:8px;">2</span>边界必须清晰</span>
+                <span><span class="chapter-pill" style="margin-right:8px;">3</span>变化必须有限</span>
+              </div>
+            </div>
+            <div style="font-size:13.5px;color:var(--ink-tertiary);padding:0 4px;">第一次交手深蓝输了；升级后每秒 2 亿次计算，第二次直接打赢。象棋棋子种类固定、变化有限，所以穷举有效。换成围棋呢？→ 下一页</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: MILESTONE 3 ALPHAGO -->
+      <section class="slide" data-chapter="1.3 · ③ AlphaGo" data-title="顿悟时刻：涌现" data-notes="2016 对李世石。只喂围棋规则，自己和自己下几千几万场，突然变聪明——量变引起质变，AI 领域叫涌现。重点讲深蓝 vs AlphaGo 的对比和那句金句。">
+        <div class="eyebrow">1.3.3 · ③ 顿悟时刻 — AlphaGo（2016）</div>
+        <h2 class="slide-h2">只喂规则，让它自己和自己下几万场</h2>
+        <div class="grid-2-wide" style="margin-top:10px;">
+          <div class="visual-frame">
+            <img src="assets/alphago.png" alt="2016 AlphaGo 对阵李世石" />
+            <div class="visual-caption">FIG — 2016 · ALPHAGO vs LEE SEDOL</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card" style="background:var(--accent-soft);border-color:rgba(5,150,105,0.25);">
+              <div class="eyebrow">涌现 · EMERGENCE</div>
+              <p style="font-size:14.5px;line-height:1.7;">
+                只告诉它围棋规则——子下在交叉点、怎么算赢。<strong>然后它自己跟自己下了几千几万场，突然变聪明了。</strong>量变引起质变，在 AI 领域叫「涌现」。
+              </p>
+            </div>
+            <div class="card">
+              <div style="font-size:13px;font-weight:700;margin-bottom:10px;">深蓝 vs AlphaGo，一步之遥的本质区别：</div>
+              <div class="versus-row"><span class="vs-tag">深蓝</span><span>人教机器 · 穷举 · 人类上限就是它的上限</span></div>
+              <div class="versus-row"><span class="vs-tag" style="background:var(--accent);">AlphaGo</span><span>完全自学 · 抛弃人类几千年经验自行研究</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;background:var(--ink-primary);color:var(--bg-paper);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px;">
+          <p style="font-family:var(--font-serif);font-size:clamp(16px,1.6vw,21px);line-height:1.5;">
+            人积累的经验，有时不是起点，有时可能是<strong style="color:var(--accent-bright);">天花板</strong>。
+          </p>
+          <p style="font-size:12.5px;color:rgba(246,245,240,.65);line-height:1.6;max-width:32em;">
+            机器一旦脱离人类经验自行研究，可能比我们走得更远——最新的 RSI（递归自我改进）走的就是这条路。
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: MILESTONE 4 CHATGPT -->
+      <section class="slide" data-chapter="1.3 · ④ ChatGPT" data-title="通用爆发：从找答案到造答案" data-notes="通用爆发之前 AI 都是专才。传统 AI 只能计算、统计、匹配（人脸识别是比对），不能生成。ChatGPT 的答案是世界第一次出现的新组合。">
+        <div class="eyebrow">1.3.4 · ④ 通用爆发 — ChatGPT（2022）</div>
+        <h2 class="slide-h2">从「找答案」到「造答案」</h2>
+        <div class="grid-2-wide" style="margin-top:10px;">
+          <div class="visual-frame">
+            <img src="assets/find-vs-create.jpg" alt="找答案 vs 造答案" />
+            <div class="visual-caption">FIG 03 — RETRIEVAL (找答案) vs GENERATION (造答案)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <div class="pill-tabs" style="margin-bottom:10px;">
+                <button class="pill-tab active" data-era-tab="find">传统 AI：找答案</button>
+                <button class="pill-tab" data-era-tab="create">生成式 AI：造答案</button>
+              </div>
+              <div class="card" id="eraDetail" style="font-size:14px;line-height:1.65;">
+                <strong>传统 AI ·「找答案」：</strong>能计算、统计、分析，但不能生成。比如人脸识别，是在千万张人脸的数据库里做匹配——没有产生任何新数据，只是比对和映射。
+              </div>
+            </div>
+            <div class="card" style="background:var(--bg-muted);border:none;">
+              <div style="font-size:13px;font-weight:700;margin-bottom:6px;">为什么叫「通用爆发」？</div>
+              <p style="font-size:13.5px;color:var(--ink-secondary);line-height:1.65;">
+                爆发之前，AI 全是垂直于一件事的专才（比如只会下围棋）。ChatGPT 之后，写代码、做表、写文案都能翻译成「一段文字进、一段文字出」——<strong>入口通用了，专才就长得像通才。</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 15: SUMMARY + DISCUSSION -->
+      <section class="slide" data-chapter="结语 · 小结与思辨" data-title="总结归总结，思辨归思辨" data-notes="上半页小结：定义、时代、历史各一句话带过。下半页思辨：第一句说的是现状和成本——智能的浓度=人力的密度；第二句说的是技术方向——模型内部在“去人”，但人力没有消失，只是从模型内迁移到模型外。合起来：去人类化是方向，有多少人工就有多少智能是抵达方向之前的账单。">
+        <div style="max-width:1080px;margin:0 auto;width:100%;">
+          <div class="eyebrow">结语 · OUTRO</div>
+          <h2 class="slide-h2" style="margin-bottom:20px;">第一章收束：先总结，再思辨</h2>
+
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <span class="chapter-pill">本章小结</span>
+            <span style="flex:1;height:1px;background:var(--border-hairline);"></span>
+          </div>
+          <div class="grid-3" style="text-align:left;margin-bottom:22px;">
+            <div class="card" style="padding:16px 18px;">
+              <div class="eyebrow">定义</div>
+              <div style="font-size:14px;font-weight:600;line-height:1.65;">人工 = 数据，智能 = 学习。机器从数据中学规律，从而模仿人类。</div>
+            </div>
+            <div class="card" style="padding:16px 18px;">
+              <div class="eyebrow">时代</div>
+              <div style="font-size:14px;font-weight:600;line-height:1.65;">我们仍在 ANI。AGI 连定义都没共识，时代远没到来。</div>
+            </div>
+            <div class="card" style="padding:16px 18px;">
+              <div class="eyebrow">历史</div>
+              <div style="font-size:14px;font-weight:600;line-height:1.65;">图灵 → 深蓝 → AlphaGo → ChatGPT：计算 → 穷举 → 涌现 → 通用。</div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <span class="chapter-pill" style="color:var(--amber);background:var(--amber-soft);border-color:rgba(217,119,6,0.25);">两个思辨问题</span>
+            <span style="flex:1;height:1px;background:var(--border-hairline);"></span>
+          </div>
+          <div class="grid-2" style="text-align:left;align-items:stretch;">
+            <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;">
+              <h3 style="font-size:17px;margin-bottom:8px;line-height:1.5;">01 · 「有多少人工，就有多少智能」，到底在说什么？</h3>
+              <p style="font-size:13px;color:var(--ink-secondary);line-height:1.7;">
+                说的是<strong style="color:var(--ink-primary);">现状和成本</strong>：智能背后堆着看不见的人力——数据标注、RLHF 调教、审核兜底。
+              </p>
+              <p style="font-size:13.5px;line-height:1.6;margin-top:auto;padding-top:10px;">
+                <strong style="color:var(--accent);">智能的浓度，往往等于人力的密度。</strong>
+              </p>
+            </div>
+            <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;">
+              <h3 style="font-size:17px;margin-bottom:8px;line-height:1.5;">02 · AI 明明是「去人类化」，两句话打架吗？</h3>
+              <p style="font-size:13px;color:var(--ink-secondary);line-height:1.7;">
+                不打架。模型内部在「去人」，但人力没有消失，只是<strong style="color:var(--ink-primary);">在迁移</strong>——从模型内挪到模型外，从体力型换成脑力型。
+              </p>
+              <p style="font-size:13.5px;line-height:1.6;margin-top:auto;padding-top:10px;">
+                <strong style="color:var(--accent);">「去人类化」是方向，「有多少人工就有多少智能」是抵达方向之前的账单。</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="deck-footer">
+      <span class="slide-counter" id="slideCounter">01 / 13</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 7.69%;"></div>
+      </div>
+      <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" title="上一页 (←)">←</button>
+        <button class="nav-btn" id="nextBtn" title="下一页 (→)">→</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Speaker Notes Bar -->
+  <div class="notes-bar" id="notesBar"></div>
+
+  <!-- Directory Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer-panel" id="drawerPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h3 style="font-size:16px;font-weight:700;">演示目录</h3>
+      <span style="font-size:12px;color:var(--ink-tertiary);font-family:var(--font-mono);">ESC 关闭</span>
+    </div>
+    <div id="tocList"></div>
+  </aside>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
