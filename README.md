@@ -1,4 +1,4 @@
-# AI Decks
+# AI演示合集
 
 用于集中管理 HTML 汇报演示文稿，并通过 GitHub Pages 提供访问入口。
 
