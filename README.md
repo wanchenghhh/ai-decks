@@ -2,6 +2,13 @@
 
 用于集中管理 HTML 汇报演示文稿，并通过 GitHub Pages 提供访问入口。
 
+## 在线访问
+
+> ⚠️ 如果下方链接打不开，请先在仓库 **Settings → Pages** 中开启 Pages：Branch 选择 `main`，目录选择 `/ (root)`。
+
+- 演示合集首页：[https://wanchenghhh.github.io/ai-decks/](https://wanchenghhh.github.io/ai-decks/)
+- 第一份汇报：[https://wanchenghhh.github.io/ai-decks/ai-intro-deck/](https://wanchenghhh.github.io/ai-decks/ai-intro-deck/)
+
 ## 目录结构
 
 ```text
@@ -25,10 +32,3 @@ ai-decks/
 ## 本地预览
 
 直接用浏览器打开根目录 `index.html` 即可预览合集首页。
-
-## GitHub Pages
-
-仓库发布到 GitHub 后，在仓库设置中开启 Pages，分支选择 `main`，目录选择根目录 `/ (root)`。开启后：
-
-- 合集首页：`https://<用户名>.github.io/<仓库名>/`
-- 单个汇报：`https://<用户名>.github.io/<仓库名>/ai-intro-deck/`
