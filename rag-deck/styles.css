@@ -2573,3 +2573,65 @@ body::before {
 .eval-item strong { display: block; margin-top: 2px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink-primary); }
 .eval-item p { margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--ink-secondary); }
 .eval-block + .arch-foot { margin-top: 10px; }
+
+/* =====================================================
+   Slide 16 v2: 左三条原则 / 右翻车速查表 / 底部克制的架构观
+   ===================================================== */
+.rule-grid { grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+.rule-card { padding: 15px 20px 15px 18px; grid-template-columns: 44px 1fr; gap: 12px; }
+.rule-no { font-size: 40px; }
+.rule-title { font-size: 18.5px; }
+.rule-text { font-size: 14.5px; margin-top: 4px; }
+
+.fix-card { padding: 14px 22px 8px; display: flex; flex-direction: column; justify-content: center; }
+.fix-row {
+  display: grid;
+  grid-template-columns: 1.42fr 1.08fr 0.86fr;
+  gap: 0 12px;
+  align-items: center;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.fix-row:last-child { border-bottom: 0; }
+.fix-row.fix-th {
+  padding: 0 2px 8px;
+  border-bottom: 1.5px solid var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-tertiary);
+}
+.fix-bad { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.4; color: var(--ink-primary); }
+.fix-add { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink-primary); }
+.fix-mod {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-tertiary);
+  white-space: nowrap;
+}
+
+.creed-bar {
+  margin-top: 14px;
+  padding: 12px 22px;
+  border-radius: var(--radius-md);
+  background: var(--ink-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-hover);
+}
+.creed-bar .creed-k { flex-shrink: 0; }
+.creed-bar .creed-h {
+  margin-top: 0;
+  font-size: clamp(15.5px, 1.4vw, 18.5px);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #F6F5F0;
+}
+.creed-bar .creed-p { margin-top: 0; font-size: 14px; line-height: 1.5; color: #B9B8B0; }
+.creed-bar + .closing { margin-top: 10px; padding-top: 10px; }
