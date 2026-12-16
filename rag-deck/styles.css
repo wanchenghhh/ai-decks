@@ -2635,3 +2635,8 @@ body::before {
 }
 .creed-bar .creed-p { margin-top: 0; font-size: 14px; line-height: 1.5; color: #B9B8B0; }
 .creed-bar + .closing { margin-top: 10px; padding-top: 10px; }
+
+/* Slide 16 v3: 速查表两列（删去「在哪个模块」与「元数据」行） */
+.fix-row { grid-template-columns: 1.2fr 1fr; gap: 0 16px; padding: 13px 2px; }
+.fix-bad { font-size: 16.5px; }
+.fix-add { font-size: 16px; }
