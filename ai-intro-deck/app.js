@@ -179,11 +179,36 @@
     agi: '<strong>AGI（强人工智能）· 行业热点：</strong>红杉资本的博客里，各行各业的大佬都在讨论 AGI 到底是什么，但每个人观点都不一样——连定义都没有共识，说明 AGI 的时代远没有到来。',
     asi: '<strong>ASI（超人工智能）· 远期设想：</strong>全面超越人类。到那时可能所有人都不用干活了，机器在干活——完全的机械时代。目前只停留在设想阶段。'
   };
+  const coordExtras = {
+    ani: {
+      bar: '只在<strong>特定任务</strong>上达到或超过人，换个任务就不行',
+      ex: '下棋的 AlphaGo、人脸识别、垃圾邮件过滤、推荐算法、语音助手'
+    },
+    agi: {
+      bar: '在<strong>几乎所有智力工作</strong>上都达到人类水平，并且能自主学习、推理、<strong>可靠地</strong>完成任务',
+      ex: '理论上：一个能像人一样上岗、自己学新技能、独立干完一整份工作的系统'
+    },
+    asi: {
+      bar: '在<strong>几乎所有领域</strong>（科学创造力、通识、社交能力）都<strong>远超</strong>最优秀的人类大脑',
+      ex: '可能通过递归自我改进“智力爆炸”达到，属推测'
+    }
+  };
+  function coordDetailHTML(tier) {
+    const base = coordTexts[tier] || '';
+    const extra = coordExtras[tier];
+    if (!extra) return base;
+    const labelStyle = 'display:block;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:0.06em;color:var(--accent);margin-bottom:4px;';
+    return base +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--border-hairline);font-size:14px;">' +
+        '<div><span style="' + labelStyle + '">判断标准</span>' + extra.bar + '</div>' +
+        '<div><span style="' + labelStyle + '">例子</span>' + extra.ex + '</div>' +
+      '</div>';
+  }
   coordSegs.forEach((seg) => {
     seg.addEventListener('click', () => {
       coordSegs.forEach((s) => s.classList.remove('active'));
       seg.classList.add('active');
-      coordDetail.innerHTML = coordTexts[seg.dataset.tier] || '';
+      coordDetail.innerHTML = coordDetailHTML(seg.dataset.tier);
     });
   });
 
