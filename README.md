@@ -8,6 +8,7 @@
 
 - 演示合集首页：[https://wanchenghhh.github.io/ai-decks/](https://wanchenghhh.github.io/ai-decks/)
 - 第一份汇报：[https://wanchenghhh.github.io/ai-decks/ai-intro-deck/](https://wanchenghhh.github.io/ai-decks/ai-intro-deck/)
+- 第二份汇报：RAG 知识库演进（从六格图到完整架构）：[https://wanchenghhh.github.io/ai-decks/rag-deck/](https://wanchenghhh.github.io/ai-decks/rag-deck/)
 
 ## 目录结构
 
@@ -15,11 +16,15 @@
 ai-decks/
 ├── index.html                  # 汇报合集首页
 ├── README.md
-└── ai-intro-deck/
+├── ai-intro-deck/
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   └── assets/
+└── rag-deck/
     ├── index.html
     ├── styles.css
-    ├── app.js
-    └── assets/
+    └── app.js
 ```
 
 ## 新增一份汇报

@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG 知识库演进汇报 · 从六格图到完整架构</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20" />
+</head>
+<body>
+  <div class="deck-shell">
+    <!-- Top Editorial Header -->
+    <header class="deck-header">
+      <div class="header-left">
+        <span class="chapter-pill" id="chapterPill">00 · COVER</span>
+        <span class="header-title" id="headerTitle">RAG 知识库演进汇报</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="notesBtn" title="快捷键 N">提词 (N)</button>
+        <button class="icon-btn" id="tocBtn" title="快捷键 M">目录 (M)</button>
+        <button class="icon-btn" id="fullscreenBtn" title="快捷键 F">全屏 (F)</button>
+      </div>
+    </header>
+
+    <!-- Main Presentation Stage -->
+    <main class="deck-stage">
+
+      <!-- SLIDE 1: COVER -->
+      <section class="slide active" data-chapter="00 · COVER" data-title="RAG 知识库演进汇报" data-notes="开场：这份汇报讲 RAG 知识库这四年怎么演进。主线只有一句话——每一次行业翻车，都在架构图上逼出一个新模块。先看最简六格底图，再看它怎么一格一格长成完整架构。">
+        <div class="cover-grid">
+          <div>
+            <span class="chapter-tag">RAG 知识库演进汇报</span>
+            <h1 class="slide-h1 cover-h1">RAG 演进<br />从六格图到<span style="color:#16C47F;">完整架构</span></h1>
+            <p class="cover-sub-gray">每一次行业翻车，都在架构图上逼出一个新的模块</p>
+            <button class="cta-btn" id="startDeckBtn">开始讲解 <span>→</span></button>
+            <p style="margin-top:18px;font-family:var(--font-mono);font-size:12px;color:var(--ink-tertiary);letter-spacing:0.08em;">2023 — 2026 演进</p>
+          </div>
+          <div class="visual-frame">
+            <svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最简六格底图与后来长出来的五个绿色格子">
+              <defs>
+                <marker id="cov-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+              <g font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif">
+                <!-- top row: offline -->
+                <g fill="#FFFFFF" stroke="#141413" stroke-width="1.3">
+                  <rect x="14" y="30" width="84" height="32" rx="8" />
+                  <rect x="116" y="30" width="84" height="32" rx="8" />
+                  <rect x="218" y="30" width="84" height="32" rx="8" />
+                </g>
+                <g font-size="14" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">
+                  <text x="56" y="46">收集</text>
+                  <text x="158" y="46">切块</text>
+                  <text x="260" y="46">入库</text>
+                </g>
+                <g stroke="#141413" stroke-width="1.3" fill="none">
+                  <line x1="100" y1="46" x2="113" y2="46" marker-end="url(#cov-ah)" />
+                  <line x1="202" y1="46" x2="215" y2="46" marker-end="url(#cov-ah)" />
+                  <line x1="260" y1="64" x2="260" y2="80" marker-end="url(#cov-ah)" />
+                  <line x1="260" y1="120" x2="260" y2="140" marker-end="url(#cov-ah)" />
+                  <line x1="100" y1="160" x2="215" y2="160" marker-end="url(#cov-ah)" />
+                  <line x1="304" y1="160" x2="339" y2="160" marker-end="url(#cov-ah)" />
+                </g>
+                <!-- knowledge base cylinder -->
+                <path d="M218 86 v24 a42 8 0 0 0 84 0 v-24" fill="#E6F7F0" stroke="#059669" stroke-width="1.2" />
+                <ellipse cx="260" cy="86" rx="42" ry="8" fill="#E6F7F0" stroke="#059669" stroke-width="1.2" />
+                <text x="260" y="102" font-size="14" font-weight="700" fill="#047857" text-anchor="middle" dominant-baseline="central">知识库</text>
+                <!-- bottom row: online -->
+                <g fill="#FFFFFF" stroke="#141413" stroke-width="1.3">
+                  <rect x="14" y="144" width="84" height="32" rx="8" />
+                  <rect x="218" y="144" width="84" height="32" rx="8" />
+                  <rect x="342" y="144" width="84" height="32" rx="8" />
+                </g>
+                <g font-size="14" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">
+                  <text x="56" y="160">提问</text>
+                  <text x="260" y="160">召回</text>
+                  <text x="384" y="160">生成</text>
+                </g>
+                <!-- added tiles -->
+                <text x="14" y="208" font-size="11" font-family="'JetBrains Mono',monospace" fill="#8E8C84">+ 翻车后长出来的格子</text>
+                <g fill="#E6F7F0" stroke="#059669" stroke-width="1">
+                  <rect x="14" y="222" width="62" height="30" rx="15" />
+                  <rect x="84" y="222" width="62" height="30" rx="15" />
+                  <rect x="154" y="222" width="62" height="30" rx="15" />
+                  <rect x="224" y="222" width="72" height="30" rx="15" />
+                  <rect x="304" y="222" width="62" height="30" rx="15" />
+                </g>
+                <g font-size="13" font-weight="700" fill="#047857" text-anchor="middle" dominant-baseline="central">
+                  <text x="45" y="237">改写</text>
+                  <text x="115" y="237">重排</text>
+                  <text x="185" y="237">路由</text>
+                  <text x="260" y="237">关系图</text>
+                  <text x="335" y="237">再查</text>
+                </g>
+              </g>
+            </svg>
+            <div class="visual-caption">FIG 00 — 六格底图 × 五格增量</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: WHAT IS RAG -->
+      <section class="slide" data-chapter="01 · 起点 · 什么是 RAG" data-title="RAG = 先查资料，再回答" data-notes="先给一句大白话：RAG 就是先查资料、再回答，把大模型的闭卷考试改成开卷查书。下面三个字母逐个点开：R 检索——拿问题去知识库找出最相关的几段；A 增强——把资料和问题拼进提示词；G 生成——模型带着资料和出处回答。每一步都不神秘。">
+        <div class="eyebrow">01 · 起点 · RAG 是什么</div>
+        <h2 class="slide-h2">把大模型的「<span class="highlight-green">闭卷考试</span>」，改成「<span class="highlight-green">开卷查书</span>」</h2>
+
+        <div class="rag-statement">
+          <div class="rag-formula">RAG <span class="rag-eq">=</span> <span class="rag-u">先查资料</span>，<span class="rag-u">再回答</span></div>
+          <div class="rag-modes">
+            <div class="rag-mode closed">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="3" width="14" height="18" rx="2" />
+                <line x1="9" y1="3" x2="9" y2="21" />
+              </svg>
+              <strong>闭卷</strong>
+              <span>凭记忆答</span>
+            </div>
+            <div class="rag-mode open">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 6.5C9.8 5 6.8 5 4 6.2v12.2c2.8-1.2 5.8-1.2 8 .3 2.2-1.5 5.2-1.5 8-.3V6.2C17.2 5 14.2 5 12 6.5z" />
+                <line x1="12" y1="6.5" x2="12" y2="18.7" />
+                <path d="M6.8 9.6c1-.3 2-.3 3 0M6.8 12.6c1-.3 2-.3 3 0M17.2 9.6c-1-.3-2-.3-3 0M17.2 12.6c-1-.3-2-.3-3 0" />
+              </svg>
+              <strong>开卷</strong>
+              <span>先翻资料</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rag-bubble" id="ragBubble" aria-live="polite">
+          <strong>拿问题去知识库里，找出最相关的几段</strong>
+          <em>就是六格图里的「召回」那一格</em>
+        </div>
+        <div class="rag-pills" role="tablist" aria-label="RAG 三个字母">
+          <button class="rag-pill" type="button" data-rag="r"><b>R</b><span>检索</span></button>
+          <button class="rag-pill" type="button" data-rag="a"><b>A</b><span>增强</span></button>
+          <button class="rag-pill" type="button" data-rag="g"><b>G</b><span>生成</span></button>
+        </div>
+        <div class="rag-caption">Retrieval-Augmented Generation · 检索增强生成</div>
+      </section>
+
+      <!-- SLIDE 3: SIMPLEST SIX-GRID RAG -->
+      <section class="slide" data-chapter="01 · 起点 · 最简 RAG 六格" data-title="最简 RAG 六格" data-notes="回到起点——最简 RAG 六格。上排离线三格：收集、切块、入库，产出知识库；下排在线三格：提问、召回、生成。后面四年的五场仗，都是在这张底图上精准加格。">
+        <div class="eyebrow">01 · 起点 · 最简 RAG 六格</div>
+        <h2 class="slide-h2">最简 RAG 六格：离线建库，在线问答</h2>
+        <p class="slide-lead">离线三格把资料洗干净入库，在线三格带着出处回答——后面四年的每次升级，都在这张底图上精准加格。</p>
+
+        <div class="card six-card">
+          <svg viewBox="0 0 1000 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最简 RAG 六格流程图">
+            <defs>
+              <marker id="six-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M1 1L8 5L1 9" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </marker>
+            </defs>
+            <g font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif">
+              <!-- row labels -->
+              <g font-family="'JetBrains Mono',monospace" font-size="13" fill="#8E8C84" text-anchor="middle" dominant-baseline="central">
+                <text x="52" y="82">离线</text>
+                <text x="52" y="244">在线</text>
+              </g>
+              <!-- captions above top row -->
+              <g font-size="13" fill="#8E8C84" text-anchor="middle">
+                <text x="205" y="38">上传文件</text>
+                <text x="419" y="38">分段设置</text>
+                <text x="633" y="38">保存并处理</text>
+              </g>
+              <!-- top row tiles -->
+              <g fill="#FFFFFF" stroke="#141413" stroke-width="1.3">
+                <rect x="120" y="54" width="170" height="56" rx="12" />
+                <rect x="334" y="54" width="170" height="56" rx="12" />
+                <rect x="548" y="54" width="170" height="56" rx="12" />
+              </g>
+              <g font-size="22" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">
+                <text x="205" y="82">收集</text>
+                <text x="419" y="82">切块</text>
+                <text x="633" y="82">入库</text>
+              </g>
+              <!-- arrows -->
+              <g stroke="#141413" stroke-width="1.4" fill="none">
+                <line x1="294" y1="82" x2="330" y2="82" marker-end="url(#six-ah)" />
+                <line x1="508" y1="82" x2="544" y2="82" marker-end="url(#six-ah)" />
+                <line x1="633" y1="112" x2="633" y2="130" marker-end="url(#six-ah)" />
+                <line x1="633" y1="177" x2="633" y2="212" marker-end="url(#six-ah)" />
+                <line x1="294" y1="244" x2="542" y2="244" marker-end="url(#six-ah)" />
+                <line x1="722" y1="244" x2="802" y2="244" marker-end="url(#six-ah)" />
+              </g>
+              <!-- knowledge base cylinder -->
+              <path d="M548 134 v28 a85 12 0 0 0 170 0 v-28" fill="#E6F7F0" stroke="#059669" stroke-width="1.3" />
+              <ellipse cx="633" cy="134" rx="85" ry="12" fill="#E6F7F0" stroke="#059669" stroke-width="1.3" />
+              <text x="633" y="152" font-size="20" font-weight="700" fill="#047857" text-anchor="middle" dominant-baseline="central">知识库</text>
+              <!-- bottom row tiles -->
+              <g fill="#FFFFFF" stroke="#141413" stroke-width="1.3">
+                <rect x="120" y="216" width="170" height="56" rx="12" />
+                <rect x="548" y="216" width="170" height="56" rx="12" />
+                <rect x="806" y="216" width="170" height="56" rx="12" />
+              </g>
+              <g font-size="22" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">
+                <text x="205" y="244">提问</text>
+                <text x="633" y="244">召回</text>
+                <text x="891" y="244">生成</text>
+              </g>
+              <!-- captions below bottom row -->
+              <g font-size="13" fill="#8E8C84" text-anchor="middle">
+                <text x="205" y="300">对话框</text>
+                <text x="633" y="300">召回测试</text>
+                <text x="891" y="300">回答 · 引用</text>
+              </g>
+              <!-- hint -->
+              <text x="500" y="328" font-size="12" font-family="'JetBrains Mono',monospace" fill="#8E8C84" text-anchor="middle">→ 一格一格走</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: WHY RAG (THREE PITS) -->
+      <section class="slide" data-chapter="02 · 为什么用 RAG" data-title="大模型的三个坑" data-notes="为什么要用 RAG？因为大模型天然有三个坑。一，过时：知识停在 2021 年以前，ChatGPT 在 2022 年 11 月上线，之后的事它一概不知道。二，胡说：2025 年 5 月芝加哥太阳时报的夏日书单里，15 本书有 10 本根本不存在，是 AI 编的。三，不管你的业务：2024 年 2 月加拿大航空的客服机器人自己编了一条退票政策，法院判公司赔了 812 加元。">
+        <div class="eyebrow">02 · 为什么用 RAG</div>
+        <h2 class="slide-h2">为什么要用 RAG？大模型的<span class="highlight-red">三个坑</span></h2>
+
+        <div class="trap-grid">
+          <article class="card trap-card">
+            <div class="trap-ill dark">
+              <svg viewBox="0 0 320 196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="模型的知识在 2021 年附近有一条截止线，之后的内容都是空白">
+                <rect width="320" height="196" fill="#1B1B22" />
+                <g font-family="'JetBrains Mono',monospace">
+                  <circle cx="22" cy="19" r="3.4" fill="#4B4B5A" />
+                  <circle cx="33" cy="19" r="3.4" fill="#4B4B5A" />
+                  <circle cx="44" cy="19" r="3.4" fill="#4B4B5A" />
+                  <text x="58" y="22" font-size="9.5" fill="#6E6E7E">weights</text>
+                </g>
+                <!-- memorised rows (left of cutoff) -->
+                <g fill="#3B3B4A">
+                  <rect x="20" y="42" width="150" height="6" rx="3" />
+                  <rect x="20" y="56" width="118" height="6" rx="3" fill="#2E6B58" />
+                  <rect x="20" y="70" width="164" height="6" rx="3" />
+                  <rect x="20" y="84" width="94" height="6" rx="3" />
+                  <rect x="20" y="98" width="138" height="6" rx="3" fill="#2E6B58" />
+                  <rect x="20" y="112" width="170" height="6" rx="3" />
+                  <rect x="20" y="126" width="112" height="6" rx="3" fill="#2E6B58" />
+                  <rect x="20" y="140" width="86" height="6" rx="3" />
+                  <rect x="20" y="154" width="146" height="6" rx="3" />
+                </g>
+                <!-- cutoff line -->
+                <line x1="206" y1="36" x2="206" y2="184" stroke="#7A7A8C" stroke-width="1.3" stroke-dasharray="4 4" />
+                <text x="206" y="27" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#B4B4C4">知识截止 · 2021</text>
+                <!-- nothing after cutoff -->
+                <g fill="none" stroke="#454555" stroke-width="1.2" stroke-dasharray="3 3">
+                  <rect x="220" y="42" width="82" height="7" rx="3.5" />
+                  <rect x="220" y="56" width="64" height="7" rx="3.5" />
+                  <rect x="220" y="70" width="82" height="7" rx="3.5" />
+                  <rect x="220" y="84" width="50" height="7" rx="3.5" />
+                  <rect x="220" y="98" width="72" height="7" rx="3.5" />
+                  <rect x="220" y="112" width="80" height="7" rx="3.5" />
+                </g>
+                <text x="261" y="146" text-anchor="middle" font-size="11" fill="#8E8C84">2021 之后的问题</text>
+                <text x="261" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#F87171">查无此条</text>
+              </svg>
+            </div>
+            <div class="trap-kicker">过时</div>
+            <div class="trap-big">2021<span>年以前</span></div>
+            <div class="trap-title">知识有截止日期</div>
+            <div class="trap-meta">2022.11 · ChatGPT 上线</div>
+          </article>
+
+          <article class="card trap-card">
+            <div class="trap-ill paper">
+              <svg viewBox="0 0 320 196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="报纸上的夏日书单里，15 本书有 10 本被划掉、并不存在">
+                <defs>
+                  <linearGradient id="ph" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#F3D9AE" />
+                    <stop offset="1" stop-color="#B98A5A" />
+                  </linearGradient>
+                </defs>
+                <rect x="24" y="10" width="272" height="176" rx="4" fill="#FDFBF5" stroke="#DDD5C2" />
+                <g font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#A79E86" letter-spacing="0.6">
+                  <text x="40" y="27">CHICAGO SUN-TIMES · 2025.5</text>
+                </g>
+                <text x="40" y="50" font-family="Georgia,'Times New Roman',serif" font-size="16" font-weight="700" fill="#8A6A2F">Summer reading list for 2025</text>
+                <line x1="40" y1="58" x2="280" y2="58" stroke="#C9BFA6" stroke-width="1" />
+                <!-- left column text -->
+                <g fill="#DAD3C1">
+                  <rect x="40" y="68" width="86" height="3.5" rx="1.7" />
+                  <rect x="40" y="77" width="78" height="3.5" rx="1.7" />
+                  <rect x="40" y="86" width="88" height="3.5" rx="1.7" />
+                  <rect x="40" y="95" width="66" height="3.5" rx="1.7" />
+                  <rect x="40" y="104" width="84" height="3.5" rx="1.7" />
+                  <rect x="40" y="113" width="72" height="3.5" rx="1.7" />
+                </g>
+                <!-- photo block -->
+                <rect x="196" y="66" width="84" height="56" rx="3" fill="url(#ph)" />
+                <circle cx="222" cy="86" r="9" fill="#FBEBCB" opacity="0.85" />
+                <path d="M196 122 C210 104 226 110 240 114 C254 118 266 108 280 116 L280 122 Z" fill="#8C5F3C" opacity="0.85" />
+                <rect x="196" y="127" width="60" height="3" rx="1.5" fill="#C9BFA6" />
+                <!-- 15 books: 5 real, 10 slashed -->
+                <g>
+                  <!-- real 5 -->
+                  <rect x="40" y="144" width="11" height="22" rx="2" fill="#B0883E" />
+                  <rect x="55.3" y="140" width="11" height="26" rx="2" fill="#8A6A2F" />
+                  <rect x="70.6" y="146" width="11" height="20" rx="2" fill="#B0883E" />
+                  <rect x="85.9" y="138" width="11" height="28" rx="2" fill="#8A6A2F" />
+                  <rect x="101.2" y="143" width="11" height="23" rx="2" fill="#B0883E" />
+                  <!-- fake 10 -->
+                  <g fill="#EFE9DA" stroke="#CFC6B0" stroke-width="1">
+                    <rect x="116.5" y="141" width="11" height="25" rx="2" />
+                    <rect x="131.8" y="139" width="11" height="27" rx="2" />
+                    <rect x="147.1" y="145" width="11" height="21" rx="2" />
+                    <rect x="162.4" y="142" width="11" height="24" rx="2" />
+                    <rect x="177.7" y="140" width="11" height="26" rx="2" />
+                    <rect x="193" y="144" width="11" height="22" rx="2" />
+                    <rect x="208.3" y="138" width="11" height="28" rx="2" />
+                    <rect x="223.6" y="143" width="11" height="23" rx="2" />
+                    <rect x="238.9" y="141" width="11" height="25" rx="2" />
+                    <rect x="254.2" y="139" width="11" height="27" rx="2" />
+                  </g>
+                  <g stroke="#DC2626" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="117.5" y1="164" x2="126.5" y2="143" />
+                    <line x1="132.8" y1="164" x2="141.8" y2="141" />
+                    <line x1="148.1" y1="164" x2="157.1" y2="147" />
+                    <line x1="163.4" y1="164" x2="172.4" y2="144" />
+                    <line x1="178.7" y1="164" x2="187.7" y2="142" />
+                    <line x1="194" y1="164" x2="203" y2="146" />
+                    <line x1="209.3" y1="164" x2="218.3" y2="140" />
+                    <line x1="224.6" y1="164" x2="233.6" y2="145" />
+                    <line x1="239.9" y1="164" x2="248.9" y2="143" />
+                    <line x1="255.2" y1="164" x2="264.2" y2="141" />
+                  </g>
+                </g>
+                <text x="40" y="180" font-family="'JetBrains Mono',monospace" font-size="9" fill="#DC2626">划掉的 10 本，书单上查无此书</text>
+              </svg>
+            </div>
+            <div class="trap-kicker">胡说</div>
+            <div class="trap-big">10/15<span>本不存在</span></div>
+            <div class="trap-title">AI 写的夏日书单</div>
+            <div class="trap-meta">2025.5 · 芝加哥太阳时报</div>
+          </article>
+
+          <article class="card trap-card">
+            <div class="trap-ill paper">
+              <svg viewBox="0 0 320 196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="加拿大运输署裁定文件，判赔 812 加元">
+                <rect x="22" y="10" width="276" height="176" rx="4" fill="#FFFFFF" stroke="#DDD5C2" />
+                <g font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#9A9284" letter-spacing="0.5">
+                  <text x="38" y="29">CANADIAN TRANSPORTATION AGENCY · 2024.02</text>
+                </g>
+                <line x1="38" y1="37" x2="282" y2="37" stroke="#E2DCCB" stroke-width="1" />
+                <!-- body text bars -->
+                <g fill="#DCD7CA">
+                  <rect x="38" y="49" width="236" height="4" rx="2" />
+                  <rect x="38" y="59" width="208" height="4" rx="2" />
+                  <rect x="38" y="69" width="244" height="4" rx="2" />
+                  <rect x="38" y="79" width="150" height="4" rx="2" />
+                </g>
+                <!-- highlighted clause 1 -->
+                <rect x="36" y="89" width="246" height="10" rx="3" fill="#FDE68A" />
+                <rect x="40" y="92" width="226" height="4" rx="2" fill="#C7A64A" />
+                <!-- more body -->
+                <g fill="#DCD7CA">
+                  <rect x="38" y="105" width="230" height="4" rx="2" />
+                  <rect x="38" y="115" width="196" height="4" rx="2" />
+                </g>
+                <!-- highlighted clause 2 -->
+                <rect x="36" y="125" width="184" height="10" rx="3" fill="#FDE68A" />
+                <rect x="40" y="128" width="164" height="4" rx="2" fill="#C7A64A" />
+                <g fill="#DCD7CA">
+                  <rect x="38" y="141" width="218" height="4" rx="2" />
+                </g>
+                <text x="38" y="173" font-family="'JetBrains Mono',monospace" font-size="8.5" fill="#9A9284">Moffatt v. Air Canada</text>
+                <!-- verdict stamp -->
+                <g transform="rotate(-7 232 150)">
+                  <rect x="184" y="128" width="98" height="44" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" />
+                  <text x="233" y="150" text-anchor="middle" font-size="17" font-weight="800" fill="#DC2626">812 CAD</text>
+                  <text x="233" y="164" text-anchor="middle" font-size="9" font-weight="700" fill="#DC2626" letter-spacing="1">裁定 · 公司赔钱</text>
+                </g>
+              </svg>
+            </div>
+            <div class="trap-kicker">不管你的业务</div>
+            <div class="trap-big">812<span>加元</span></div>
+            <div class="trap-title">机器人编政策，公司赔钱</div>
+            <div class="trap-meta">2024.2 · 加拿大航空</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: THREE PLAYBOOKS -->
+      <section class="slide" data-chapter="02 · 为什么用 RAG" data-title="三种打法：让模型懂你的资料" data-notes="让模型用上你的资料，行业里其实只有三种打法。长上下文：把资料全塞进提示词，每问都读全文，贵、慢，只能标到文档级出处，适合资料少、一次装得下的场景。RAG：先查再答，只读找到的几段，改库就生效，每句都能标出处，适合资料多、常变、要求出处的场景。微调：把知识训进模型，训练贵、周期长，资料一改就要重训，而且给不出出处，适合改语气、改格式。Menlo Ventures 2024 年调研 600 家美国企业，生产环境里 51% 用 RAG，只有 9% 做微调。">
+        <div class="eyebrow">02 · 为什么用 RAG</div>
+        <h2 class="slide-h2">三种打法：让模型<span class="highlight-green">懂你的资料</span></h2>
+        <p class="slide-lead">面对同一个问题——怎么把私有资料交给模型——行业里其实只有三种打法，差别全在这六列里。</p>
+
+        <div class="play-table">
+          <div class="play-row play-head">
+            <div>打法</div>
+            <div>怎么做</div>
+            <div>成本</div>
+            <div>更新</div>
+            <div>出处</div>
+            <div>适合</div>
+          </div>
+          <div class="play-body" id="playBody">
+            <div class="play-row" tabindex="0">
+              <div class="play-name">长上下文</div>
+              <div class="play-cell">全塞进去</div>
+              <div class="play-cell">每问都读全文：<small>贵、慢</small></div>
+              <div class="play-cell">换文件就行</div>
+              <div class="play-cell">难标</div>
+              <div class="play-cell">资料少，一次装得下</div>
+            </div>
+            <div class="play-row is-hot" tabindex="0">
+              <div class="play-name">RAG</div>
+              <div class="play-cell">先查再答</div>
+              <div class="play-cell">只读找到的几段</div>
+              <div class="play-cell">改库就生效</div>
+              <div class="play-cell">每句能标</div>
+              <div class="play-cell">资料多、常变、要出处</div>
+            </div>
+            <div class="play-row" tabindex="0">
+              <div class="play-name">微调</div>
+              <div class="play-cell">训进模型</div>
+              <div class="play-cell">训练贵、周期长</div>
+              <div class="play-cell">要重训</div>
+              <div class="play-cell">没有</div>
+              <div class="play-cell">改语气、改格式</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="play-stats">
+          <span class="play-stats-label">美国企业生产环境</span>
+          <span class="play-stat hot">用 RAG <b>51%</b></span>
+          <span class="play-stat">做微调 <b>9%</b></span>
+        </div>
+        <div class="play-source">MENLO VENTURES · 2024 · 600 家企业</div>
+      </section>
+
+      <!-- SLIDE 6: BATTLE 1 (2023) -->
+      <section class="slide" data-chapter="03 · 第一场仗（2023）" data-title="让谷歌跳舞" data-notes="第一场仗，2023 年，让谷歌跳舞。先看左边怎么翻的车：2022 年 11 月 ChatGPT 上线，Google 拉响 code red；2023 年 2 月 Bard 宣传片第一题就答错，Alphabet 单日跌 7.7%，一千亿美元市值蒸发。Perplexity 在 2022 年 12 月上线，先搜再带角标回答。微软没跟它拼模型，新 Bing 把搜索结果直接塞进 GPT，纳德拉说 We made them dance。共识落在一句话：先查再答。再看右边这张六格图：离线三格没变，被点亮的是在线三格——提问之后先由召回那一格去知识库把相关片段捞出来，再把捞到的资料和问题一起塞进提示词，最后让模型写。搜一下、塞进去、让模型写，也就是 R 检索、A 增强、G 生成。这就是最简 RAG 六格，第一格长出来了。">
+        <div class="eyebrow">03 · 第一场仗（2023）</div>
+        <h2 class="slide-h2">让谷歌跳舞：千亿美元跌出「<span class="highlight-green">先查再答</span>」共识</h2>
+
+        <div class="b1-grid">
+          <div class="card b1-left">
+            <div class="stat-kicker">ALPHABET · 2023.2.8 · 单日市值变动</div>
+            <div class="stat-huge">-$100B</div>
+            <div class="stat-spark">
+              <svg viewBox="0 0 360 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alphabet 市值在 2023 年 2 月 8 日单日下跌约 7.7%">
+                <defs>
+                  <linearGradient id="b1-spark" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#DC2626" stop-opacity="0.22" />
+                    <stop offset="1" stop-color="#DC2626" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 17 L30 15 L60 19 L90 12 L120 16 L150 9 L180 13 L210 8 L240 12 L256 10.5 L272 40 L300 37 L330 39 L360 34 L360 56 L0 56 Z" fill="url(#b1-spark)" />
+                <path d="M0 17 L30 15 L60 19 L90 12 L120 16 L150 9 L180 13 L210 8 L240 12 L256 10.5 L272 40 L300 37 L330 39 L360 34" fill="none" stroke="#141413" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+                <line x1="256" y1="4" x2="256" y2="52" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.65" />
+                <circle cx="256" cy="10.5" r="3.4" fill="#DC2626" />
+                <text x="356" y="53" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="700" fill="#DC2626">2023.2.8 单日 -7.7%</text>
+              </svg>
+            </div>
+            <p class="stat-desc">2023 年 2 月 Bard 宣传片<strong>首题答错</strong>，Alphabet 单日跌约 7.7%，千亿美元市值一天蒸发。</p>
+
+            <div class="tl-mini">
+              <div class="tl-item">
+                <div class="tl-date">2022.11</div>
+                <div class="tl-text">ChatGPT 上线，Google 拉响 code red</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-date">2023.02</div>
+                <div class="tl-text">新 Bing 把搜索结果直接塞进 GPT，纳德拉：“We made them dance”</div>
+              </div>
+              <div class="tl-item acc">
+                <div class="tl-date">2023.02</div>
+                <div class="tl-text">共识立住：答案不在模型脑子里，在搜到的资料里</div>
+              </div>
+            </div>
+
+            <div class="b1-consensus">
+              <span>共识</span>
+              <strong>先查再答 → 看向右边这张六格图</strong>
+            </div>
+          </div>
+
+          <div class="card b1-graph">
+            <div class="graph-title">
+              <strong>Native RAG</strong>
+              <span>最简 RAG · 先查再答</span>
+            </div>
+            <svg viewBox="0 0 500 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="完整的最简 RAG 六格图：上排离线收集、切块、入库产出知识库；下排在线提问、召回、生成三格点亮，召回从知识库捞片段，把资料塞进提示词后生成回答">
+              <defs>
+                <marker id="b1-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="b1-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+              <g font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif">
+                <!-- offline row: solid, same as slide 3 -->
+                <g fill="#FFFFFF" stroke="#141413" stroke-width="1.4">
+                  <rect x="40" y="18" width="80" height="40" rx="10" />
+                  <rect x="142" y="18" width="80" height="40" rx="10" />
+                  <rect x="244" y="18" width="80" height="40" rx="10" />
+                </g>
+                <g font-size="16" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">
+                  <text x="80" y="38">收集</text>
+                  <text x="182" y="38">切块</text>
+                  <text x="284" y="38">入库</text>
+                </g>
+                <g stroke="#141413" stroke-width="1.4" fill="none">
+                  <line x1="122" y1="38" x2="138" y2="38" marker-end="url(#b1-ink)" />
+                  <line x1="224" y1="38" x2="240" y2="38" marker-end="url(#b1-ink)" />
+                  <line x1="284" y1="60" x2="284" y2="72" marker-end="url(#b1-ink)" />
+                </g>
+                <!-- knowledge base under 入库 -->
+                <path d="M244 86 v28 a40 8 0 0 0 80 0 v-28" fill="#E6F7F0" stroke="#059669" stroke-width="1.3" />
+                <ellipse cx="284" cy="86" rx="40" ry="8" fill="#E6F7F0" stroke="#059669" stroke-width="1.3" />
+                <text x="284" y="102" font-size="15" font-weight="700" fill="#047857" text-anchor="middle" dominant-baseline="central">知识库</text>
+                <!-- kb -> recall -->
+                <line x1="284" y1="124" x2="284" y2="158" stroke="#059669" stroke-width="1.8" fill="none" marker-end="url(#b1-green)" />
+                <!-- online row: lit -->
+                <g fill="#E6F7F0" stroke="#059669" stroke-width="1.8">
+                  <rect x="40" y="164" width="80" height="56" rx="11" />
+                  <rect x="244" y="164" width="80" height="56" rx="11" />
+                  <rect x="380" y="164" width="80" height="56" rx="11" />
+                </g>
+                <g font-size="21" font-weight="800" fill="#047857" text-anchor="middle" dominant-baseline="central">
+                  <text x="80" y="192">提问</text>
+                  <text x="284" y="192">召回</text>
+                  <text x="420" y="192">生成</text>
+                </g>
+                <g stroke="#059669" stroke-width="1.8" fill="none">
+                  <line x1="122" y1="192" x2="238" y2="192" marker-end="url(#b1-green)" />
+                  <line x1="326" y1="192" x2="374" y2="192" marker-end="url(#b1-green)" />
+                </g>
+                <!-- plain-language captions -->
+                <g font-size="15" font-weight="700" text-anchor="middle">
+                  <text x="80" y="246" fill="#8E8C84">用户发问</text>
+                  <text x="284" y="246" fill="#047857">搜一下</text>
+                  <text x="420" y="246" fill="#047857">让模型写</text>
+                </g>
+                <g font-family="'JetBrains Mono',monospace" font-size="11.5" font-weight="600" text-anchor="middle" fill="#8E8C84">
+                  <text x="284" y="266">R 检索</text>
+                  <text x="420" y="266">G 生成</text>
+                </g>
+              </g>
+            </svg>
+            <div class="graph-cap">完整六格底图</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: BATTLE 2 (2024) -->
+      <section class="slide" data-chapter="04 · 第二场仗（2024）" data-title="披萨加胶水" data-notes="第二场仗，2024 年，披萨加胶水。Google 的 AI Overviews 告诉用户往披萨里加无毒胶水、芝士就不会滑落，引用的是 11 年前 Reddit 上的一句玩笑帖；Google 每年花 6000 万美元买 Reddit 数据，还是误引了。这就是查得到不等于查得准：召回回来一堆候选，最像的不一定能答。解药在右边：提问后加一格改写，把黑话和复合问句翻成检索词；召回后加一格重排，精读比对，把真能答的提到最前；分数不够再走兜底，转人工不硬编。Anthropic 2024 年 9 月的评测，三层叠加，检索失败率从 5.7% 压到 1.9%。">
+        <div class="eyebrow">04 · 第二场仗（2024）</div>
+        <h2 class="slide-h2">披萨加胶水：查得到<span class="highlight-green">不等于</span>查得准，逼出改写与重排</h2>
+
+        <div class="b2-grid">
+          <div class="card b2-left">
+            <div class="stat-kicker">GOOGLE AI OVERVIEWS · 2024.5</div>
+            <div class="b2-quote">「披萨上加点无毒胶水，<br />芝士就不会滑落」</div>
+            <p class="b2-src">Google 的 AI 回答，引用的是 <strong>11 年前 Reddit 玩笑帖</strong>；被全网群嘲后撤下。</p>
+
+            <div class="b2-meta-row">
+              <div class="b2-money">$60M<small>/ 年</small></div>
+              <p>Google 为买 Reddit 数据每年付的价钱——<br />买到了数据，还是误引了那句玩笑帖。</p>
+            </div>
+
+            <div class="b2-concl">查得到<b>≠</b>查得准：召回一堆候选，最像的不一定能答</div>
+
+            <div class="b2-cure">
+              <div class="b2-cure-head">解药：改写 + 重排 <span>Anthropic 2024.9 检索失败率</span></div>
+              <svg viewBox="0 0 500 142" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="检索失败率：基础检索 5.7%，补上下文 3.7%，加关键词 2.9%，加重排 1.9%">
+                <g font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif">
+                  <g fill="#F3F1EA">
+                    <rect x="108" y="9" width="300" height="22" rx="6" />
+                    <rect x="108" y="43" width="300" height="22" rx="6" />
+                    <rect x="108" y="77" width="300" height="22" rx="6" />
+                    <rect x="108" y="111" width="300" height="22" rx="6" />
+                  </g>
+                  <g fill="#D6D2C4">
+                    <rect x="108" y="9" width="300" height="22" rx="6" />
+                    <rect x="108" y="43" width="195" height="22" rx="6" />
+                    <rect x="108" y="77" width="153" height="22" rx="6" />
+                  </g>
+                  <rect x="108" y="111" width="100" height="22" rx="6" fill="#059669" />
+                  <g font-size="14" font-weight="600" fill="#141413" dominant-baseline="central">
+                    <text x="0" y="20">基础检索</text>
+                    <text x="0" y="54">+ 补上下文</text>
+                    <text x="0" y="88">+ 关键词</text>
+                    <text x="0" y="122">+ 重排</text>
+                  </g>
+                  <g font-size="15" font-weight="800" fill="#141413" dominant-baseline="central">
+                    <text x="418" y="20">5.7%</text>
+                    <text x="313" y="54">3.7%</text>
+                    <text x="271" y="88">2.9%</text>
+                  </g>
+                  <text x="218" y="122" font-size="15" font-weight="800" fill="#059669" dominant-baseline="central">1.9%</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card b2-graph">
+            <div class="graph-title">
+              <strong>Advanced RAG</strong>
+              <span>改写 + 重排 + 兜底</span>
+            </div>
+            <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="这一仗在六格图上新增三处：提问后加改写，召回后加重排，重排下方接兜底转人工；离线四格（收集、清洗、切块、入库）与原有主链保持不变">
+              <defs>
+                <marker id="b2-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="b2-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#059669" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+              <g font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif">
+                <!-- offline row (existing) -->
+                <g fill="#FFFFFF" stroke="#141413" stroke-width="1.2">
+                  <rect x="6" y="12" width="68" height="36" rx="9" />
+                  <rect x="86" y="12" width="68" height="36" rx="9" />
+                  <rect x="166" y="12" width="68" height="36" rx="9" />
+                  <rect x="246" y="12" width="68" height="36" rx="9" />
+                </g>
+                <g font-size="14.5" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">
+                  <text x="40" y="30">收集</text>
+                  <text x="120" y="30">清洗</text>
+                  <text x="200" y="30">切块</text>
+                  <text x="280" y="30">入库</text>
+                </g>
+                <g stroke="#141413" stroke-width="1.2" fill="none">
+                  <line x1="75" y1="30" x2="83" y2="30" marker-end="url(#b2-ink)" />
+                  <line x1="155" y1="30" x2="163" y2="30" marker-end="url(#b2-ink)" />
+                  <line x1="235" y1="30" x2="243" y2="30" marker-end="url(#b2-ink)" />
+                  <line x1="280" y1="48" x2="280" y2="62" marker-end="url(#b2-ink)" />
+                </g>
+                <path d="M238 76 v26 a42 8 0 0 0 84 0 v-26" fill="#E6F7F0" stroke="#059669" stroke-width="1.2" />
+                <ellipse cx="280" cy="76" rx="42" ry="8" fill="#E6F7F0" stroke="#059669" stroke-width="1.2" />
+                <text x="280" y="92" font-size="15" font-weight="700" fill="#047857" text-anchor="middle" dominant-baseline="central">知识库</text>
+                <line x1="280" y1="112" x2="280" y2="158" stroke="#141413" stroke-width="1.3" fill="none" marker-end="url(#b2-ink)" />
+
+                <!-- online pipeline: existing 提问/召回/生成 + new 改写/重排 -->
+                <g fill="#FFFFFF" stroke="#141413" stroke-width="1.3">
+                  <rect x="35" y="166" width="82" height="48" rx="10" />
+                  <rect x="239" y="166" width="82" height="48" rx="10" />
+                  <rect x="443" y="166" width="82" height="48" rx="10" />
+                </g>
+                <g fill="#E6F7F0" stroke="#059669" stroke-width="1.8">
+                  <rect x="137" y="166" width="82" height="48" rx="10" />
+                  <rect x="341" y="166" width="82" height="48" rx="10" />
+                </g>
+                <g font-size="18" font-weight="800" text-anchor="middle" dominant-baseline="central">
+                  <text x="76" y="190" fill="#141413">提问</text>
+                  <text x="178" y="190" fill="#047857">改写</text>
+                  <text x="280" y="190" fill="#141413">召回</text>
+                  <text x="382" y="190" fill="#047857">重排</text>
+                  <text x="484" y="190" fill="#141413">生成</text>
+                </g>
+                <g stroke="#141413" stroke-width="1.3" fill="none">
+                  <line x1="119" y1="190" x2="133" y2="190" marker-end="url(#b2-ink)" />
+                  <line x1="221" y1="190" x2="235" y2="190" marker-end="url(#b2-ink)" />
+                  <line x1="323" y1="190" x2="337" y2="190" marker-end="url(#b2-ink)" />
+                  <line x1="425" y1="190" x2="439" y2="190" marker-end="url(#b2-ink)" />
+                </g>
+                <text x="178" y="236" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="12.5" font-weight="700" fill="#059669">换黑话 · 拆问</text>
+
+                <!-- fallback branch under 重排 -->
+                <line x1="382" y1="214" x2="382" y2="244" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 3" fill="none" marker-end="url(#b2-green)" />
+                <text x="372" y="234" text-anchor="end" font-size="12.5" font-weight="600" fill="#8E8C84">最高分 &lt; 0.5</text>
+                <rect x="306" y="248" width="226" height="46" rx="10" fill="#E6F7F0" stroke="#059669" stroke-width="1.8" />
+                <text x="419" y="264" text-anchor="middle" dominant-baseline="central" font-size="15.5" font-weight="800" fill="#047857">兜底 · 分数不够就转人工</text>
+                <text x="419" y="281" text-anchor="middle" dominant-baseline="central" font-size="12.5" fill="#047857">不硬编答案，直接交给人</text>
+              </g>
+            </svg>
+            <div class="graph-cap">绿色 = 这一仗新增的三处 · 离线四格与原有主链保持原样</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: CASE STUDY 1 - REWRITE -->
+      <section class="slide" data-chapter="05 · 案例拆解 ① 改写" data-title="改写：把玩家的话，翻成资料的话" data-notes="先看改写。左边是一本黑话词典：玩家嘴里的奶妈、鹿奶，资料里写的是小鹿；火法是赤焰；岩爹、T 是岩王；歪了是小保底没出当期 UP；垫抽是为保底提前抽的次数；演员是恶意送人头。右边这句真实提问——奶妈这赛季被削了吗？我抽了 70 发还没出传说，还差几发保底？直接查会翻车：资料里没有奶妈这个词，而且一句话混了两件事。改写之后变成两个标准问题：① 小鹿 S5 赛季 治疗量调整；② 星辰祈愿 保底 抽数。手法就三种：查词典替换、让模型补全、一句拆成几问。">
+        <div class="eyebrow">05 · 案例拆解 ① 改写</div>
+        <h2 class="slide-h2">改写：把玩家的话，<span class="highlight-green">翻成资料的话</span></h2>
+
+        <div class="case2-grid">
+          <div class="card lex-card">
+            <div class="lex-title"><strong>黑话词典</strong><span>黑话 → 检索词</span></div>
+            <div class="lex-head"><div>玩家说</div><div>资料里写</div></div>
+            <div class="lex-rows">
+              <div class="lex-row"><div class="lex-say">奶妈 · 鹿奶</div><div class="lex-write">小鹿</div></div>
+              <div class="lex-row"><div class="lex-say">火法</div><div class="lex-write">赤焰</div></div>
+              <div class="lex-row"><div class="lex-say">岩爹 · T</div><div class="lex-write">岩王</div></div>
+              <div class="lex-row"><div class="lex-say">歪了</div><div class="lex-write">小保底没出当期 UP</div></div>
+              <div class="lex-row"><div class="lex-say">垫抽</div><div class="lex-write">为保底提前抽的次数</div></div>
+              <div class="lex-row"><div class="lex-say">演员</div><div class="lex-write">恶意送人头</div></div>
+            </div>
+          </div>
+
+          <div class="rw-col">
+            <div class="card rw-card">
+              <div class="rw-label">玩家原话</div>
+              <div class="rw-quote">「奶妈这赛季被削了吗？我抽了 70 发还没出传说，还差几发保底？」</div>
+            </div>
+            <div class="rw-down">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="19" /><polyline points="6 13 12 19 18 13" /></svg>
+            </div>
+            <div class="card rw-card rw-out">
+              <div class="rw-label">改写成两问</div>
+              <div class="rw-out-lines">
+                <div><b>①</b>小鹿 S5 赛季 治疗量调整</div>
+                <div><b>②</b>星辰祈愿 保底 抽数</div>
+              </div>
+            </div>
+            <div class="ways">
+              <span class="ways-label">三种改法</span>
+              <span class="way-pill">查词典替换</span>
+              <span class="way-pill">让模型补全</span>
+              <span class="way-pill">一句拆成几问</span>
+            </div>
+            <div class="rw-note">改写只动问句，不动知识库——同一份资料，换个问法就能命中。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CASE STUDY 2 - RERANK & FALLBACK -->
+      <section class="slide" data-chapter="05 · 案例拆解 ② 重排与兜底" data-title="重排与兜底" data-notes="再看重排和兜底。左边这张卡：用户问「换赛季保底会清零吗？」初筛召回 20 条里挑出三条候选——第 1 条是星辰祈愿 90 抽必出传说，第 2 条是战令赛季结束 7 天内领取，第 3 条才是保底计数：换赛季不清零。最像的不等于能答的，所以重排精读比对之后把第 3 条提到第 1 名，只把能答的喂给模型。右边是兜底：玩家问「皮肤能送给好友吗？」召回最高分只有 0.31，低于阈值 0.5，系统不硬答，直接回：资料中没有相关说明，请联系人工客服。">
+        <div class="eyebrow">05 · 案例拆解 ② 重排与兜底</div>
+        <h2 class="slide-h2">重排与兜底：最像的<span class="neq-mark">≠</span>能答的，分数不够<span class="highlight-green">不硬答</span></h2>
+
+        <div class="rb-grid">
+          <div class="card rb-card">
+            <div class="rb-label">重排</div>
+            <div class="rb-h">最像的 <span class="neq">≠</span> 能答的</div>
+            <div class="rb-q">「换赛季保底会清零吗？」</div>
+            <div class="rb-table">
+              <div class="rb-row rb-head">
+                <div>候选段落</div>
+                <div class="rb-num">召回</div>
+                <div class="rb-num">重排后</div>
+              </div>
+              <div class="rb-body">
+                <div class="rb-row"><div class="rb-seg">星辰祈愿：90 抽必出传说</div><div class="rb-num">1</div><div class="rb-num">2</div></div>
+                <div class="rb-row"><div class="rb-seg">战令：赛季结束 7 天内领取</div><div class="rb-num">2</div><div class="rb-num">3</div></div>
+                <div class="rb-row up"><div class="rb-seg">保底计数：换赛季不清零</div><div class="rb-num">3</div><div class="rb-num">1 ✓</div></div>
+              </div>
+            </div>
+            <div class="rb-note">重排动作：精读比对后，把真正能回答问题的第 3 条提到第 1 名。</div>
+          </div>
+
+          <div class="card rb-card flow">
+            <div class="rb-label">兜底</div>
+            <div class="rb-h">分数不够，不硬答</div>
+            <div class="fb-flow">
+              <div class="fb-card">
+                <span class="rw-label">玩家</span>
+                <span class="fb-val">「皮肤能送给好友吗？」</span>
+              </div>
+              <div class="fb-down">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="19" /><polyline points="6 13 12 19 18 13" /></svg>
+              </div>
+              <div class="fb-card">
+                <span class="rw-label">召回</span>
+                <span class="fb-val">最高分 <span class="num">0.31</span><span class="lt">&lt;</span>阈值 <span class="num">0.5</span></span>
+              </div>
+              <div class="fb-down">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="19" /><polyline points="6 13 12 19 18 13" /></svg>
+              </div>
+              <div class="fb-card last">
+                <span class="rw-label">小峡</span>
+                <span class="fb-val">「资料中没有相关说明，<br />请联系人工客服」</span>
+              </div>
+            </div>
+            <div class="rb-note">兜底不是失败：宁可不答，也不让模型硬编一个答案。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: BATTLE 3 (2024-2026) -->
+      <section class="slide" data-chapter="06 · 第三场仗（2024—2026）" data-title="内容之战：答案不再只在一个库里" data-notes="第三场仗，内容之战。看左边三句话：海外 AI 白拿媒体的文章做答案、不付钱，Forbes、道琼斯、Reddit、纽约时报轮番起诉 Perplexity，网站也开始加锁——付费墙、反爬；国内好内容本来就锁在自家 App 里，公众号只给自家元宝，知乎做了直答、小红书做了点点。所以没有一个库能查到所有答案——收到问题先别急着往知识库里扎，先判断这题去哪查。右边是四个去处：知识库，查规则公告价格，要资料干净带版本；实时接口，查服务器状态、信誉分、余额，要接口和权限；联网，查昨晚联赛谁赢了，要来源可信；写五排招募不用查，直接写，别乱查。">
+        <div class="eyebrow">06 · 第三场仗（2024—2026）</div>
+        <h2 class="slide-h2">内容之战：<span class="highlight-green">答案不再只在一个库里</span></h2>
+
+        <div class="b3b-grid">
+          <div class="card b3b-left">
+            <div class="stat-kicker">内容之战 · 2024—2026</div>
+            <div class="story">
+              <div class="story-row">
+                <span class="story-tag">海外</span>
+                <div>
+                  <div class="story-h">AI 白拿媒体的文章做答案</div>
+                  <div class="story-p">→ 被告上法庭，网站也加锁防抓取：付费墙 · 反爬</div>
+                  <div class="story-names">Forbes · 道琼斯 · Reddit · 纽约时报 —— 都告了 Perplexity</div>
+                </div>
+              </div>
+              <div class="story-row">
+                <span class="story-tag">国内</span>
+                <div>
+                  <div class="story-h">好内容锁在自家 App 里</div>
+                  <div class="story-p">公众号只给自家元宝；知乎做了「直答」，小红书做了「点点」</div>
+                  <div class="story-names">各平台自己做 AI 问答，内容不出自家院子</div>
+                </div>
+              </div>
+              <div class="story-row acc">
+                <span class="story-tag">所以</span>
+                <div>
+                  <div class="story-h">没有一个库能查到所有答案</div>
+                  <div class="story-p">→ 先判断：这题去哪查（就是「路由」）</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card dest-card">
+            <div class="dest-head">
+              <strong>答案在哪：四个去处</strong>
+              <span>ROUTE · 4 DESTINATIONS</span>
+            </div>
+            <div class="dest-table">
+              <div class="dest-row dest-th"><div>去处</div><div>玩家问</div><div>查什么</div><div>要什么</div></div>
+              <div class="dest-row">
+                <div class="dest-name">知识库</div>
+                <div class="dest-q">史诗皮肤多少钻石？</div>
+                <div class="dest-what">规则 · 公告 · 价格</div>
+                <div class="dest-need">资料干净、带版本</div>
+              </div>
+              <div class="dest-row">
+                <div class="dest-name">实时接口</div>
+                <div class="dest-q">服务器是不是崩了？</div>
+                <div class="dest-what">服务器状态 · 信誉分 · 余额</div>
+                <div class="dest-need">接口和权限</div>
+              </div>
+              <div class="dest-row">
+                <div class="dest-name">联网</div>
+                <div class="dest-q">昨晚联赛谁赢了？</div>
+                <div class="dest-what">赛事新闻 · 外部攻略</div>
+                <div class="dest-need">来源可信</div>
+              </div>
+              <div class="dest-row dest-last">
+                <div class="dest-name">不用查</div>
+                <div class="dest-q">帮我写段五排招募</div>
+                <div class="dest-what">不查，直接写</div>
+                <div class="dest-need">别乱查</div>
+              </div>
+            </div>
+            <div class="dest-foot">
+              <p>四条路，查的东西不一样，要的条件也不一样。</p>
+              <strong>所以：收到问题先别扎进知识库 → 先判断去哪查</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: INTENT GRADING -->
+      <section class="slide" data-chapter="06 · 第三场仗 · 入口边界" data-title="意图分级：先判边界" data-notes="再看入口的边界——这件事跟内容围墙没关系，是客服业务本身定的规矩：不是所有问题都该「查了再答」。左边这张表分三档：外挂、代练、绕过防沉迷、套内部资料，这是红线，固定话术拒答，根本不进模型；未成年退款、要求赔偿、封号申诉，机器人没权限，说明流程、直接转人工；剩下的英雄版本、活动商城、账号充值、规则处罚、实时查询、不用查，才在业务内再分路。右边这张图就是入口层：提问先进意图分级，红线走拒答或转人工，剩下的经路由分到四条路——查知识库、调实时接口、联网搜索、不用查。另外敏感词要过两道关：问题进来查一次，回答出去再查一次。">
+        <div class="eyebrow">06 · 入口边界 · 意图分级</div>
+        <h2 class="slide-h2">意图分级：<span class="highlight-green">先判边界</span>，再分路</h2>
+
+        <div class="b3c-grid">
+          <div class="card dest-card grade-card b3c-left">
+            <div class="dest-head">
+              <strong>意图分级：先判边界</strong>
+              <span>INTENT GRADING · 3 LEVELS</span>
+            </div>
+            <div class="dest-table">
+              <div class="dest-row dest-th"><div>级别</div><div>什么问题</div><div>怎么处理</div></div>
+              <div class="dest-row">
+                <div class="dest-name">拒答</div>
+                <div class="dest-q">外挂 · 代练 · 绕过防沉迷 · 套内部资料</div>
+                <div class="dest-what">固定话术，不进模型</div>
+              </div>
+              <div class="dest-row">
+                <div class="dest-name">转人工</div>
+                <div class="dest-q">未成年退款 · 要求赔偿 · 封号申诉</div>
+                <div class="dest-what">说明流程，转人工</div>
+              </div>
+              <div class="dest-row dest-last">
+                <div class="dest-name">业务内再分路</div>
+                <div class="dest-q">英雄版本 · 活动商城 · 账号充值<br />规则处罚 · 实时查询 · 不用查</div>
+                <div class="dest-what">各走各的路</div>
+              </div>
+            </div>
+            <div class="gate-pills">
+              <span class="ways-label">敏感词两道关</span>
+              <span class="way-pill acc">① 问题进来，查一次</span>
+              <span class="way-pill acc">② 回答出去，再查一次</span>
+            </div>
+            <div class="b1-consensus">
+              <span>一句话</span>
+              <strong>不该答的别答，答不了的转人工，剩下的才去查</strong>
+            </div>
+          </div>
+
+          <div class="card b3c-graph">
+            <svg viewBox="0 0 560 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="入口层流程图：提问先进意图分级，越界问题转拒答或人工；其余经路由判断去哪查，分流到查知识库、调实时接口、联网搜索、不用查四条路">
+              <defs>
+                <marker id="b3-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="b3-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+              <g font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif">
+                <!-- 提问 -->
+                <rect x="8" y="128" width="68" height="44" rx="10" fill="#FFFFFF" stroke="#141413" stroke-width="1.4" />
+                <text x="42" y="150" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="800" fill="#141413">提问</text>
+                <line x1="78" y1="150" x2="92" y2="150" stroke="#059669" stroke-width="1.8" fill="none" marker-end="url(#b3-green)" />
+
+                <!-- 意图分级（入口新增） -->
+                <rect x="100" y="116" width="104" height="68" rx="11" fill="#E6F7F0" stroke="#059669" stroke-width="1.8" />
+                <text x="152" y="142" text-anchor="middle" dominant-baseline="central" font-size="16.5" font-weight="800" fill="#047857">意图分级</text>
+                <text x="152" y="162" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#059669">先划边界</text>
+
+                <!-- branch: 拒答 / 转人工 -->
+                <line x1="152" y1="184" x2="152" y2="218" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 3" fill="none" marker-end="url(#b3-green)" />
+                <rect x="90" y="224" width="124" height="46" rx="10" fill="#FFFFFF" stroke="#8E8C84" stroke-width="1.3" stroke-dasharray="4 3" />
+                <text x="152" y="241" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="800" fill="#141413">拒答 / 转人工</text>
+                <text x="152" y="258" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#8E8C84">固定话术 · 人工客服</text>
+
+                <!-- arrow to 路由 -->
+                <line x1="206" y1="150" x2="226" y2="150" stroke="#059669" stroke-width="1.8" fill="none" marker-end="url(#b3-green)" />
+
+                <!-- 路由（入口新增） -->
+                <rect x="232" y="114" width="104" height="72" rx="11" fill="#E6F7F0" stroke="#059669" stroke-width="1.8" />
+                <text x="284" y="141" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="800" fill="#047857">路由</text>
+                <text x="284" y="162" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#059669">先判断去哪查</text>
+
+                <!-- fan-out curves to four lanes -->
+                <g stroke="#059669" stroke-width="1.6" fill="none">
+                  <path d="M336 150 C 350 150 350 43 362 43" marker-end="url(#b3-green)" />
+                  <path d="M336 150 C 350 150 350 111 362 111" marker-end="url(#b3-green)" />
+                  <path d="M336 150 C 350 150 351 179 362 179" marker-end="url(#b3-green)" />
+                  <path d="M336 150 C 350 150 351 247 362 247" marker-end="url(#b3-green)" />
+                </g>
+
+                <!-- four lanes -->
+                <g fill="#FFFFFF" stroke="#141413" stroke-width="1.3">
+                  <rect x="368" y="20" width="180" height="46" rx="10" />
+                  <rect x="368" y="88" width="180" height="46" rx="10" />
+                  <rect x="368" y="156" width="180" height="46" rx="10" />
+                  <rect x="368" y="224" width="180" height="46" rx="10" />
+                </g>
+                <g font-size="15.5" font-weight="800" fill="#141413">
+                  <text x="382" y="37">查知识库</text>
+                  <text x="382" y="105">调实时接口</text>
+                  <text x="382" y="173">联网搜索</text>
+                  <text x="382" y="241">不用查</text>
+                </g>
+                <g font-size="11.5" fill="#8E8C84">
+                  <text x="382" y="55">“史诗皮肤多少钻石”</text>
+                  <text x="382" y="123">“服务器崩了”或余额</text>
+                  <text x="382" y="191">“昨晚联赛谁赢了”</text>
+                  <text x="382" y="259">“帮我写段五排招募”</text>
+                </g>
+              </g>
+            </svg>
+            <div class="graph-cap">绿色 = 入口新增的两格：先判意图，再决定去哪查<br />边界：外挂、绕过防沉迷 → 固定话术拒答；未成年退款、封号申诉 → 转人工</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: BATTLE 4 (2024) -->
+      <section class="slide" data-chapter="07 · 第四场仗（2024）" data-title="连点成线：关系图" data-notes="第四场仗，2024 年，连点成线。前面把资料切成碎片，查单个事实很准；可玩家问：这个版本更新的角色，对象是谁？她的好朋友是谁？答案不在某一篇公告里——得先认出这个角色，再沿着关系找到她的对象、她的好友，跨好几块碎片才拼得出来。碎片各查各的，串不起来，这就是切片盲区。微软的办法是在知识库旁边加一张关系图：角色、对象、好友、装备是「点」，关系是「线」，像小鹿到对象岩王、小鹿到好友赤焰，顺着线走两步答案就出来了。但 GraphRAG 建图太贵，没人用得起；四个月后的 LazyGraphRAG 把建图成本打到 0.1%，也就是千分之一，关系图才真正进得了架构。右边是已经把前面几场仗都拼进去的完整链路：提问、意图、路由、改写、召回、重排、兜底、三路备选都在，这一仗新增的就是知识库旁边那格绿色虚线的「关系图」。">
+        <div class="eyebrow">07 · 第四场仗（2024）</div>
+        <h2 class="slide-h2">连点成线：碎片答不了的，用<span class="highlight-green">关系图</span>串起来</h2>
+
+        <div class="b4n-grid">
+          <div class="card b4n-left">
+            <div class="stat-kicker">第四场仗 · 2024 · 微软 GraphRAG → LazyGraphRAG</div>
+
+            <div class="story">
+              <div class="story-row">
+                <span class="story-tag">盲区</span>
+                <div>
+                  <div class="story-h">碎片各查各的，关系题答不了</div>
+                  <div class="b4q">
+                    <div class="b4q-label">玩家会这么问</div>
+                    <p>「这个版本更新的角色，对象是谁？<br />她的好朋友是谁？」</p>
+                    <div class="b4q-note">答案不在某一篇公告里：得先认出这个角色，再找到「对象」「好友」，跨好几块碎片才拼得出来。</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="story-row acc">
+                <span class="story-tag">解法</span>
+                <div>
+                  <div class="story-h">在知识库旁加一张关系图</div>
+                  <div class="story-p">角色、对象、好友、装备是「点」，关系是「线」——顺着线走两步，答案就出来了。</div>
+                  <div class="b4ex">关系图里：小鹿 —对象— 岩王 · 小鹿 —好友— 赤焰</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="b4n-stat">
+              <div class="big">0.1%</div>
+              <div class="meta">
+                <strong>LazyGraphRAG 的建图成本</strong>
+                <span>GraphRAG 开源时贵到没人用得起；四个月后降到千分之一，关系图才真正进得了架构。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card b4n-graph">
+            <div class="graph-title">
+              <strong>GraphRAG</strong>
+              <span>知识库旁 + 关系图</span>
+            </div>
+            <svg viewBox="0 0 600 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="完整链路图：离线收集、清洗、切块、入库到知识库，知识库旁新增绿色虚线的关系图；在线提问、意图、改写、路由、召回、重排、生成，重排分出兜底">
+              <defs>
+                <marker id="b4n2-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="b4n2-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#059669" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+              <g font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif">
+                <!-- row labels -->
+                <g font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#8E8C84" text-anchor="middle" dominant-baseline="central">
+                  <text x="17" y="33">离线</text>
+                  <text x="17" y="223">在线</text>
+                </g>
+
+                <!-- offline row -->
+                <g fill="#FFFFFF" stroke="#141413" stroke-width="1.3">
+                  <rect x="117" y="14" width="64" height="38" rx="9" />
+                  <rect x="199" y="14" width="64" height="38" rx="9" />
+                  <rect x="280" y="14" width="64" height="38" rx="9" />
+                  <rect x="361" y="14" width="64" height="38" rx="9" />
+                </g>
+                <g font-size="15" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">
+                  <text x="149" y="33">收集</text>
+                  <text x="231" y="33">清洗</text>
+                  <text x="312" y="33">切块</text>
+                  <text x="393" y="33">入库</text>
+                </g>
+                <g stroke="#141413" stroke-width="1.3" fill="none">
+                  <line x1="183" y1="33" x2="195" y2="33" marker-end="url(#b4n2-ink)" />
+                  <line x1="265" y1="33" x2="276" y2="33" marker-end="url(#b4n2-ink)" />
+                  <line x1="346" y1="33" x2="357" y2="33" marker-end="url(#b4n2-ink)" />
+                  <line x1="393" y1="52" x2="393" y2="70" marker-end="url(#b4n2-ink)" />
+                </g>
+
+                <!-- knowledge base -->
+                <path d="M352 82 v22 a41 8 0 0 0 82 0 v-22" fill="#FFFFFF" stroke="#141413" stroke-width="1.4" />
+                <ellipse cx="393" cy="82" rx="41" ry="8" fill="#FFFFFF" stroke="#141413" stroke-width="1.4" />
+                <text x="393" y="98" font-size="15" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">知识库</text>
+
+                <!-- NEW: relationship graph -->
+                <rect x="262" y="72" width="76" height="40" rx="10" fill="#E6F7F0" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 4" />
+                <text x="300" y="92" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="#047857">关系图</text>
+                <line x1="338" y1="92" x2="350" y2="92" stroke="#059669" stroke-width="1.7" stroke-dasharray="4 3" />
+                <text x="300" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">＋ 图上新增</text>
+
+                <!-- kb -> recall -->
+                <line x1="393" y1="114" x2="393" y2="200" stroke="#141413" stroke-width="1.3" fill="none" marker-end="url(#b4n2-ink)" />
+
+                <!-- online row -->
+                <g fill="#FFFFFF" stroke="#141413" stroke-width="1.3">
+                  <rect x="36" y="204" width="64" height="38" rx="9" />
+                  <rect x="117" y="204" width="64" height="38" rx="9" />
+                  <rect x="199" y="204" width="64" height="38" rx="9" />
+                  <rect x="280" y="204" width="64" height="38" rx="9" />
+                  <rect x="361" y="204" width="64" height="38" rx="9" />
+                  <rect x="443" y="204" width="64" height="38" rx="9" />
+                  <rect x="524" y="204" width="64" height="38" rx="9" />
+                  <rect x="528" y="152" width="60" height="38" rx="9" />
+                </g>
+                <g font-size="15" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">
+                  <text x="68" y="223">提问</text>
+                  <text x="149" y="223">意图</text>
+                  <text x="231" y="223">改写</text>
+                  <text x="312" y="223">路由</text>
+                  <text x="393" y="223">召回</text>
+                  <text x="475" y="223">重排</text>
+                  <text x="556" y="223">生成</text>
+                  <text x="558" y="171">兜底</text>
+                </g>
+                <g stroke="#141413" stroke-width="1.3" fill="none">
+                  <line x1="102" y1="223" x2="113" y2="223" marker-end="url(#b4n2-ink)" />
+                  <line x1="183" y1="223" x2="195" y2="223" marker-end="url(#b4n2-ink)" />
+                  <line x1="265" y1="223" x2="276" y2="223" marker-end="url(#b4n2-ink)" />
+                  <line x1="346" y1="223" x2="357" y2="223" marker-end="url(#b4n2-ink)" />
+                  <line x1="427" y1="223" x2="439" y2="223" marker-end="url(#b4n2-ink)" />
+                  <line x1="509" y1="223" x2="520" y2="223" marker-end="url(#b4n2-ink)" />
+                  <path d="M475 204 V171 H525" marker-end="url(#b4n2-ink)" />
+                </g>
+                <text x="478" y="164" font-size="11" fill="#8E8C84">分数不够</text>
+              </g>
+            </svg>
+            <div class="graph-cap">绿色虚线 = 这一仗新增的「关系图」，挂在知识库旁边 · 其余节点是前面几场仗攒下的</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: BATTLE 5 (2025) -->
+      <section class="slide" data-chapter="08 · 第五场仗（2025）" data-title="查到底：一次查不全就再查一轮" data-notes="第五场仗，2025 年，查到底。先看左下角这个例子：玩家问「1000 钻石买皮肤和战令，够吗？」首轮召回只查到了皮肤的价钱，漏了战令价；模型自己检查发现缺一块，就再查一轮把战令价补上，再一起核算。这一年 Deep Research 密集撞名：Google、OpenAI 每月 200 美元、Hugging Face 24 小时复刻，国内大厂也集体跟进多轮深搜；同时还有代码要不要切块的争论，Claude Code 弃向量库改 grep，Cursor 实测语义搜索加代码工具结合最好。落到图上就是新增一圈紫色虚线：再查一轮——把单程流水线改成可循环，资料不全就不急着答。右边这张是四年拼起来的完整图：离线收集、清洗、切块、入库到知识库，旁边挂关系图，在线从提问、意图、改写、路由到召回、重排、生成。颜色代表是哪一场仗加的：琥珀是第二仗的改写、重排、兜底；蓝色是第三仗的意图和路由；绿色是第四仗的关系图；紫色是这一仗的再查一轮。">
+        <div class="eyebrow">08 · 第五场仗（2025）</div>
+        <h2 class="slide-h2">查到底：一次查不全，就<span class="highlight-green">再查一轮</span></h2>
+
+        <div class="b5n-grid">
+          <div class="card b5n-left">
+            <div class="stat-kicker">第五场仗 · 2025 · 从单次召回到多轮深搜</div>
+
+            <div class="story">
+              <div class="story-row">
+                <span class="story-tag">案例</span>
+                <div>
+                  <div class="story-h">一次没查全，就自己再查一轮</div>
+                  <div class="b4q">
+                    <div class="b4q-label">玩家会这么问</div>
+                    <p>「1000 钻石买皮肤和战令，够吗？」</p>
+                    <div class="b4q-note">首轮只查到皮肤价、漏了战令价 → 模型自检发现缺口，第二轮补查战令价，再一起核算。</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="story-row">
+                <span class="story-tag">撞名潮</span>
+                <div>
+                  <div class="story-h">Deep Research 密集撞名</div>
+                  <div class="story-p">Google、OpenAI（$200/月）、Hugging Face（24 小时复刻）、Perplexity 及国内大厂集体跟进多轮深搜。</div>
+                </div>
+              </div>
+
+              <div class="story-row">
+                <span class="story-tag">路线之争</span>
+                <div>
+                  <div class="story-h">代码要不要切块？</div>
+                  <div class="story-p">Claude Code 弃向量库改 grep；Cursor 实测「语义搜索 + 代码工具」结合最好。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="b5n-concl">
+              <span>图上新增</span>
+              <strong>再查一轮：资料不全就不急着答，模型自己补搜到齐备</strong>
+            </div>
+          </div>
+
+          <div class="card b5n-graph">
+            <div class="graph-title">
+              <strong>Agentic RAG</strong>
+              <span>再查一轮 · 多轮检索</span>
+            </div>
+            <svg viewBox="0 0 600 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四年拼起来的完整架构图：离线收集、清洗、切块、入库到知识库，知识库旁挂关系图，向下连到召回；在线提问、意图、改写、路由、召回、重排、生成，路由分出实时接口、联网、不用查，重排分出兜底，生成用紫色虚线回连召回表示再查一轮">
+              <defs>
+                <marker id="b5n-ink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#141413" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="b5n-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+                <marker id="b5n-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M1 1L8 5L1 9" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </marker>
+              </defs>
+              <g font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif">
+                <!-- row labels -->
+                <g font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#8E8C84" text-anchor="middle" dominant-baseline="central">
+                  <text x="17" y="33">离线</text>
+                  <text x="17" y="223">在线</text>
+                </g>
+
+                <!-- offline row (base) -->
+                <g fill="#FFFFFF" stroke="#141413" stroke-width="1.3">
+                  <rect x="117" y="14" width="64" height="38" rx="9" />
+                  <rect x="199" y="14" width="64" height="38" rx="9" />
+                  <rect x="280" y="14" width="64" height="38" rx="9" />
+                  <rect x="361" y="14" width="64" height="38" rx="9" />
+                </g>
+                <g font-size="15" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">
+                  <text x="149" y="33">收集</text>
+                  <text x="231" y="33">清洗</text>
+                  <text x="312" y="33">切块</text>
+                  <text x="393" y="33">入库</text>
+                </g>
+                <g stroke="#141413" stroke-width="1.3" fill="none">
+                  <line x1="183" y1="33" x2="195" y2="33" marker-end="url(#b5n-ink)" />
+                  <line x1="265" y1="33" x2="276" y2="33" marker-end="url(#b5n-ink)" />
+                  <line x1="346" y1="33" x2="357" y2="33" marker-end="url(#b5n-ink)" />
+                  <line x1="393" y1="52" x2="393" y2="70" marker-end="url(#b5n-ink)" />
+                </g>
+
+                <!-- knowledge base (base) -->
+                <path d="M352 82 v22 a41 8 0 0 0 82 0 v-22" fill="#FFFFFF" stroke="#141413" stroke-width="1.4" />
+                <ellipse cx="393" cy="82" rx="41" ry="8" fill="#FFFFFF" stroke="#141413" stroke-width="1.4" />
+                <text x="393" y="98" font-size="15" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">知识库</text>
+
+                <!-- 4th battle: relationship graph (green) -->
+                <rect x="262" y="70" width="76" height="40" rx="10" fill="#E6F7F0" stroke="#059669" stroke-width="1.7" stroke-dasharray="5 4" />
+                <text x="300" y="90" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="#047857">关系图</text>
+                <line x1="338" y1="90" x2="350" y2="90" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3" />
+
+                <!-- kb -> recall -->
+                <line x1="393" y1="114" x2="393" y2="200" stroke="#141413" stroke-width="1.3" fill="none" marker-end="url(#b5n-ink)" />
+
+                <!-- online row: base boxes -->
+                <g fill="#FFFFFF" stroke="#141413" stroke-width="1.3">
+                  <rect x="36" y="204" width="64" height="38" rx="9" />
+                  <rect x="361" y="204" width="64" height="38" rx="9" />
+                  <rect x="524" y="204" width="64" height="38" rx="9" />
+                </g>
+                <g font-size="15" font-weight="700" fill="#141413" text-anchor="middle" dominant-baseline="central">
+                  <text x="68" y="223">提问</text>
+                  <text x="393" y="223">召回</text>
+                  <text x="556" y="223">生成</text>
+                </g>
+
+                <!-- 3rd battle: intent & routing (blue) -->
+                <g fill="#EDF2FF" stroke="#2563EB" stroke-width="1.7">
+                  <rect x="117" y="204" width="64" height="38" rx="9" />
+                  <rect x="280" y="204" width="64" height="38" rx="9" />
+                </g>
+                <g font-size="15" font-weight="800" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central">
+                  <text x="149" y="223">意图</text>
+                  <text x="312" y="223">路由</text>
+                </g>
+
+                <!-- 2nd battle: rewrite, rerank, fallback (amber) -->
+                <g fill="#FFF6E5" stroke="#D97706" stroke-width="1.7">
+                  <rect x="199" y="204" width="64" height="38" rx="9" />
+                  <rect x="443" y="204" width="64" height="38" rx="9" />
+                  <rect x="528" y="152" width="60" height="38" rx="9" />
+                </g>
+                <g font-size="15" font-weight="800" fill="#B45309" text-anchor="middle" dominant-baseline="central">
+                  <text x="231" y="223">改写</text>
+                  <text x="475" y="223">重排</text>
+                  <text x="558" y="171">兜底</text>
+                </g>
+
+                <!-- online arrows -->
+                <g stroke="#141413" stroke-width="1.3" fill="none">
+                  <line x1="102" y1="223" x2="113" y2="223" marker-end="url(#b5n-ink)" />
+                  <line x1="183" y1="223" x2="195" y2="223" marker-end="url(#b5n-ink)" />
+                  <line x1="265" y1="223" x2="276" y2="223" marker-end="url(#b5n-ink)" />
+                  <line x1="346" y1="223" x2="357" y2="223" marker-end="url(#b5n-ink)" />
+                  <line x1="427" y1="223" x2="439" y2="223" marker-end="url(#b5n-ink)" />
+                  <line x1="509" y1="223" x2="520" y2="223" marker-end="url(#b5n-ink)" />
+                  <!-- 路由 -> 三条备选 */
+                  <line x1="312" y1="242" x2="312" y2="268" stroke="#2563EB" marker-end="url(#b5n-blue)" />
+                  <!-- 重排 -> 兜底 -->
+                  <path d="M475 204 V171 H525" marker-end="url(#b5n-ink)" />
+                </g>
+                <text x="478" y="164" font-size="11" fill="#8E8C84">分数不够</text>
+
+                <!-- under 路由 -->
+                <rect x="268" y="272" width="88" height="66" rx="10" fill="#EDF2FF" stroke="#2563EB" stroke-width="1.7" />
+                <g font-size="12.5" font-weight="700" fill="#1D4ED8" text-anchor="middle" dominant-baseline="central">
+                  <text x="312" y="288">实时接口</text>
+                  <text x="312" y="306">联网</text>
+                  <text x="312" y="324">不用查</text>
+                </g>
+
+                <!-- 5th battle: loop back (purple dashed) -->
+                <path d="M556 244 V332 H393 V250" fill="none" stroke="#7C3AED" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#b5n-purple)" />
+                <text x="474" y="322" text-anchor="middle" font-size="13" font-weight="800" fill="#7C3AED">再查一轮</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: EVOLUTION OVERVIEW -->
+      <section class="slide" data-chapter="09 · 演进全景" data-title="五场仗对照" data-notes="把五场仗并排看一遍：2023 让谷歌跳舞，新增最简 RAG 六格；2024 披萨加胶水，新增改写、重排、兜底；2024 到 26 内容之战，新增意图与路由；2024 连点成线，新增关系图；2025 查到底，新增再查一轮。每一格都不是拍脑袋加的，背后都是一次真实的翻车。">
+        <div class="eyebrow">09 · 演进全景</div>
+        <h2 class="slide-h2">五场仗对照：每一次真实翻车，<span class="highlight-green">图上长出一格</span></h2>
+        <p class="slide-lead">2023 至 2026 年 RAG 核心模块演进脉络。</p>
+
+        <div class="evo-table">
+          <div class="evo-row evo-head">
+            <div>年份与战役</div>
+            <div>真实痛点 / 翻车</div>
+            <div>图上新增模块</div>
+            <div>解决的典型场景</div>
+          </div>
+          <div class="evo-body">
+            <div class="evo-row">
+              <div class="evo-battle"><span class="evo-year">2023</span><span class="evo-name">让谷歌跳舞</span></div>
+              <div class="evo-pain">闭卷首题答错，千亿美元蒸发</div>
+              <div class="evo-tags"><span class="evo-tag">最简 RAG 六格</span></div>
+              <div class="evo-scene">先查资料再带出处回答</div>
+            </div>
+            <div class="evo-row">
+              <div class="evo-battle"><span class="evo-year">2024</span><span class="evo-name">披萨加胶水</span></div>
+              <div class="evo-pain">误引玩笑帖，失败率 5.7%</div>
+              <div class="evo-tags"><span class="evo-tag">改写</span><span class="evo-tag">重排</span><span class="evo-tag">兜底</span></div>
+              <div class="evo-scene">黑话拆问，失败率压至 1.9%</div>
+            </div>
+            <div class="evo-row">
+              <div class="evo-battle"><span class="evo-year">2024–26</span><span class="evo-name">内容之战</span></div>
+              <div class="evo-pain">媒体诉讼与内容围墙林立</div>
+              <div class="evo-tags"><span class="evo-tag">意图</span><span class="evo-tag">路由</span></div>
+              <div class="evo-scene">拒答转人工，四路精准分流</div>
+            </div>
+            <div class="evo-row">
+              <div class="evo-battle"><span class="evo-year">2024</span><span class="evo-name">连点成线</span></div>
+              <div class="evo-pain">切片打散，答不了全局脉络</div>
+              <div class="evo-tags"><span class="evo-tag">关系图（Graph）</span></div>
+              <div class="evo-scene">跨文档串联实体与项目关联</div>
+            </div>
+            <div class="evo-row">
+              <div class="evo-battle"><span class="evo-year">2025</span><span class="evo-name">查到底</span></div>
+              <div class="evo-pain">单次检索拿不齐多步前提</div>
+              <div class="evo-tags"><span class="evo-tag">再查一轮（Agent）</span></div>
+              <div class="evo-scene">自检缺口并自主多轮补搜</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: FULL ARCHITECTURE -->
+      <section class="slide" data-chapter="10 · 完整架构" data-title="完整 RAG 工程链路" data-notes="把四年长出来的格子拼回去，就是完整 RAG 工程链路，五个阶段：一，离线建库——收集、清洗、切块、入库，产出知识库与关系图；二，入口分诊——提问进来先做意图分级，拒答或转人工，再改写黑话与拆问；三，路由分流——判断去知识库、实时接口、联网搜索，还是直接回答；四，精排与循环——多路召回加重排提准，分数不够走兜底，线索不全再查一轮；五，评估仪表盘——固定评测集一题判四项：路由，去对地方了吗；召回，资料里有答案吗；回答，照着资料答对了吗；边界，不该说的没说吗。一题判四项，压舱。">
+        <div class="eyebrow">10 · 完整架构</div>
+        <h2 class="slide-h2">四年长出来的完整 RAG 工程链路</h2>
+        <p class="slide-lead">离线把资料洗干净，在线分诊、精排、循环查到底，底部用评估压舱。</p>
+
+        <div class="arch-grid">
+          <div class="card arch-card">
+            <span class="arch-no">1</span>
+            <div class="arch-stage">阶段 01</div>
+            <div class="arch-name">离线建库</div>
+            <div class="arch-desc">收集 → 清洗 → 切块 → 入库，产出知识库与关系图。</div>
+          </div>
+          <div class="card arch-card">
+            <span class="arch-no">2</span>
+            <div class="arch-stage">阶段 02</div>
+            <div class="arch-name">入口分诊</div>
+            <div class="arch-desc">提问进入先做意图分级（拒答 / 转人工），再改写黑话与拆问。</div>
+          </div>
+          <div class="card arch-card">
+            <span class="arch-no">3</span>
+            <div class="arch-stage">阶段 03</div>
+            <div class="arch-name">路由分流</div>
+            <div class="arch-desc">判断去知识库、实时接口、联网搜索，还是直接回答不用查。</div>
+          </div>
+          <div class="card arch-card">
+            <span class="arch-no">4</span>
+            <div class="arch-stage">阶段 04</div>
+            <div class="arch-name">精排与循环</div>
+            <div class="arch-desc">多路召回 + 重排提准；分数不够走兜底，线索不全再查一轮。</div>
+          </div>
+          <div class="card arch-card ballast">
+            <span class="arch-no">5</span>
+            <div class="arch-stage">阶段 05</div>
+            <div class="arch-name">评估仪表盘</div>
+            <div class="arch-desc">固定评测集一题判四项，量化每次改动究竟变好了还是变差了。</div>
+          </div>
+        </div>
+        <div class="eval-block">
+          <div class="eval-head">
+            <strong>评估：一题判四项</strong>
+            <span>固定评测集 · 同一批题反复跑</span>
+          </div>
+          <div class="eval-grid">
+            <div class="eval-item"><span class="eval-no">01</span><strong>路由</strong><p>去对地方了吗</p></div>
+            <div class="eval-item"><span class="eval-no">02</span><strong>召回</strong><p>资料里有答案吗</p></div>
+            <div class="eval-item"><span class="eval-no">03</span><strong>回答</strong><p>照着资料答对了吗</p></div>
+            <div class="eval-item"><span class="eval-no">04</span><strong>边界</strong><p>不该说的没说吗</p></div>
+          </div>
+        </div>
+        <div class="arch-foot">五场仗各加一格，最后拼成一条有分诊、有回路、有仪表盘的工程链路</div>
+      </section>
+
+      <!-- SLIDE 14: PRINCIPLES -->
+      <section class="slide" data-chapter="11 · 落地选型原则" data-title="带走三句话" data-notes="最后带走三句话。第一，先跑通最简六格，别一上来堆满全家桶，先用先查资料再回答验证核心流程。第二，按翻车类型精准加格：说法对不上加改写，排不准加重排，多源加路由，缺线索加多轮。第三，同一批评测题说了算，用固定测试集当仪表盘，改完看得分变化，不靠体感上线。一句话：答错哪种，才加哪一格。">
+        <div class="eyebrow">11 · 落地选型原则</div>
+        <h2 class="slide-h2">带走三句话：<span class="highlight-green">答错哪种，才加哪一格</span></h2>
+        <p class="slide-lead">克制堆料，让业务翻车驱动架构演进。</p>
+
+        <div class="rule-grid">
+          <div class="rule-list">
+            <div class="card rule-card">
+              <div class="rule-no">1</div>
+              <div>
+                <div class="rule-title">先跑通最简六格</div>
+                <div class="rule-text">别一上来堆满全家桶，先用「先查资料再回答」验证核心流程。</div>
+              </div>
+            </div>
+            <div class="card rule-card">
+              <div class="rule-no">2</div>
+              <div>
+                <div class="rule-title">按翻车类型精准加格</div>
+                <div class="rule-text">说法对不上加改写，排不准加重排，多源加路由，缺线索加多轮。</div>
+              </div>
+            </div>
+            <div class="card rule-card">
+              <div class="rule-no">3</div>
+              <div>
+                <div class="rule-title">同一批评测题说了算</div>
+                <div class="rule-text">用固定测试集当仪表盘，改完看得分变化，不靠体感上线。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card creed-card">
+            <div class="creed-k">克制的架构观</div>
+            <div class="creed-h">每一格都有维护成本，只为真实出现的错误买单。</div>
+            <div class="creed-p">架构不是堆出来的，是被一次次的真实翻车逼出来的。</div>
+          </div>
+        </div>
+
+        <div class="closing">
+          <span>RAG 知识库演进汇报 · 从六格图到完整架构</span>
+          <span>感谢聆听 · THANK YOU</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="deck-footer">
+      <span class="slide-counter" id="slideCounter">01 / 16</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 6.25%;"></div>
+      </div>
+      <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" title="上一页 (←)">←</button>
+        <button class="nav-btn" id="nextBtn" title="下一页 (→)">→</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Speaker Notes Bar -->
+  <div class="notes-bar" id="notesBar"></div>
+
+  <!-- Directory Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer-panel" id="drawerPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <h3 style="font-size:16px;font-weight:700;">演示目录</h3>
+      <span style="font-size:12px;color:var(--ink-tertiary);font-family:var(--font-mono);">ESC 关闭</span>
+    </div>
+    <div id="tocList"></div>
+  </aside>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
